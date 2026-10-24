@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgRoadside" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="50%" stop-color="#0f2b48"/>
+      <stop offset="100%" stop-color="#06251b"/>
+    </linearGradient>
+    <linearGradient id="boosterYellow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="batteryGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="360" fill="url(#bgRoadside)"/>
+
+  <!-- Tech Grid Background lines -->
+  <circle cx="300" cy="180" r="160" fill="none" stroke="rgba(16,185,129,0.1)" stroke-width="1"/>
+  <circle cx="300" cy="180" r="110" fill="none" stroke="rgba(16,185,129,0.15)" stroke-width="1" stroke-dasharray="8 6"/>
+
+  <!-- Ground Line -->
+  <rect x="0" y="280" width="600" height="80" fill="#041f17"/>
+
+  <!-- Left: Service Van Silhouette with Open Rear Doors -->
+  <path d="M40 280 L40 180 L140 180 L180 205 L200 220 L200 280 Z" fill="#10b981" opacity="0.85"/>
+  <rect x="50" y="190" width="35" height="40" fill="#064e3b"/>
+  <circle cx="85" cy="285" r="20" fill="#022c22"/>
+  <circle cx="85" cy="285" r="8" fill="#6ee7b7"/>
+  <circle cx="165" cy="285" r="20" fill="#022c22"/>
+  <circle cx="165" cy="285" r="8" fill="#6ee7b7"/>
+
+  <!-- Center Stage: Big 12V/24V Booster Jumpstarter Box -->
+  <rect x="235" y="150" width="130" height="130" rx="16" fill="url(#boosterYellow)" stroke="#f59e0b" stroke-width="3"/>
+  <rect x="260" y="138" width="80" height="16" rx="6" fill="#1e293b"/>
+  
+  <!-- Digital Display with Voltage (14.4V) -->
+  <rect x="255" y="170" width="90" height="40" rx="8" fill="#0f172a"/>
+  <text x="268" y="196" font-family="Courier, monospace" font-weight="900" font-size="20" fill="#10b981">14.4V</text>
+  <circle cx="330" cy="185" r="4" fill="#ef4444"/>
+
+  <!-- Heavy Duty Booster Cables with Alligator Clamps -->
+  <!-- Red Positive Cable (+) -->
+  <path d="M260 250 C 210 270, 210 220, 180 230" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+  <!-- Red Clamp -->
+  <polygon points="180,220 160,225 155,240 175,235" fill="#ef4444"/>
+  <polygon points="155,240 145,235 150,220" fill="#94a3b8"/>
+
+  <!-- Black Negative Cable (-) -->
+  <path d="M340 250 C 390 270, 400 210, 440 220" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+  <!-- Black Clamp -->
+  <polygon points="440,210 460,215 465,230 445,225" fill="#1e293b"/>
+  <polygon points="465,230 475,225 470,210" fill="#94a3b8"/>
+
+  <!-- Electric Spark at Clamps (Energy / Jumpstart) -->
+  <circle cx="455" cy="220" r="16" fill="#fef08a" opacity="0.3"/>
+  <polygon points="455,200 460,215 475,215 462,225 468,240 455,230 442,240 448,225 435,215 450,215" fill="#fef08a"/>
+
+  <!-- Crossed Tools Icon on the right (Impact Wrench / Tire cross) -->
+  <g transform="translate(470, 140)">
+    <!-- Wheel Nut Cross / Wrench -->
+    <rect x="-6" y="-45" width="12" height="90" rx="3" fill="#cbd5e1" transform="rotate(45)"/>
+    <rect x="-6" y="-45" width="12" height="90" rx="3" fill="#cbd5e1" transform="rotate(-45)"/>
+    <circle cx="0" cy="0" r="12" fill="#10b981"/>
+    <!-- Warning Traffic Cone -->
+    <polygon points="40,80 55,20 65,20 80,80" fill="#f97316"/>
+    <polygon points="48,50 72,50 75,62 45,62" fill="#ffffff"/>
+    <rect x="35" y="80" width="50" height="8" rx="2" fill="#1e293b"/>
+  </g>
+
+  <!-- Title Pill Watermark -->
+  <g transform="translate(30, 45)">
+    <rect width="200" height="34" rx="17" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)"/>
+    <text x="18" y="22" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13" fill="#f8fafc" letter-spacing="1">HELYSZÍNI GYORSSEGÉLY</text>
+  </g>
+</svg>

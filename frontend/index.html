@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Non-Stop Autómentő & Segélyszolgálat 0-24</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Egyedi stílusok -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigációs sáv -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3 sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-truck text-warning fs-3"></i>
+        <span>FLASH<span class="text-warning">RESCUE</span></span>
+        <span class="brand-badge">0-24 Mentés</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html"><i class="bi bi-house-door"></i> Kezdőlap</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#how-it-works"><i class="bi bi-gear-wide-connected"></i> Folyamat</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#services-section"><i class="bi bi-truck-flatbed"></i> Szolgáltatások</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#rescue-wizard"><i class="bi bi-plus-circle-fill text-warning"></i> Mentéskérés</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="tracking.html"><i class="bi bi-geo-alt"></i> Nyomkövetés</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-outline-warning btn-sm px-3" href="dispatcher.html">
+              <i class="bi bi-shield-lock"></i> Diszpécser Pult
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero szekció: Letisztult, figyelemfelkeltő és professzionális -->
+  <header class="hero-section-enhanced">
+    <div class="container text-center text-lg-start">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <!-- Letisztult státuszjelző -->
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white bg-opacity-10 text-light border border-white border-opacity-20 mb-3">
+            <span class="pulse-dot"></span>
+            <span class="small fw-semibold">0-24 Autómentő Szolgálat &bull; Zala vármegye & Országos</span>
+          </div>
+          
+          <h1 class="display-5 fw-bold mb-3 text-white">
+            Azonnali autómentés és segélyszolgálat.
+          </h1>
+          
+          <p class="lead text-light opacity-90 mb-4" style="max-width: 580px;">
+            Műszaki hiba, defekt, árokba csúszás vagy baleset esetén modern gépparkkal sietünk segítségére átlagosan <strong>25-35 percen belül</strong> Zala vármegyében és az M7/M70 autópályán.
+          </p>
+
+          <!-- Gombok -->
+          <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start align-items-center">
+            <a href="#rescue-wizard" class="btn btn-emergency btn-lg px-4 shadow">
+              <i class="bi bi-geo-fill me-1"></i> Mentés kérése online
+            </a>
+            <a href="tel:+36706751503" class="btn btn-outline-light btn-lg px-3">
+              <i class="bi bi-telephone-inbound-fill text-warning me-1"></i> +36 70 675 1503
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <!-- Letisztult nyomkövető kártya -->
+          <div class="card border-0 shadow-lg rounded-4 p-4 text-start bg-white">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h6 class="fw-bold text-dark mb-0">
+                <i class="bi bi-geo-alt-fill text-primary me-1"></i> Hol tart a mentőautója?
+              </h6>
+              <span class="badge bg-success-subtle text-success small"><i class="bi bi-broadcast"></i> Élő rendszer</span>
+            </div>
+            <p class="text-muted small mb-3">
+              Ha már rögzítette megbízását, írja be az azonosítóját a mentőautó valós idejű követéséhez:
+            </p>
+            <form action="tracking.html" method="GET" class="d-flex gap-2">
+              <input type="text" name="code" class="form-control form-control-lg text-uppercase fw-bold text-center" placeholder="Pl. REC-8241" required maxlength="10">
+              <button type="submit" class="btn btn-primary px-4 fw-bold">
+                <i class="bi bi-arrow-right"></i>
+              </button>
+            </form>
+            <div class="d-flex justify-content-between text-muted small mt-3 pt-2 border-top">
+              <span><i class="bi bi-clock me-1"></i> Percpontos érkezés</span>
+              <span><i class="bi bi-telephone me-1"></i> Sofőr hívása</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOGYAN MŰKÖDIK? 3 egyszerű lépésben -->
+  <section class="py-5 bg-light border-bottom" id="how-it-works">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge bg-primary-subtle text-primary border border-primary px-3 py-2 fw-bold text-uppercase">Gyors és egyszerű</span>
+        <h2 class="fw-bold mt-2">Hogyan Működik a Mentés?</h2>
+        <p class="text-muted">Nem kell aggódnia az ismeretlen költségek miatt. 3 lépésben biztonságban tudhatja magát és autóját:</p>
+      </div>
+
+      <div class="row g-4 text-center">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm p-4 rounded-4">
+            <div class="step-number-bubble">1</div>
+            <h5 class="fw-bold mb-2">Hiba & Helyszín megadása</h5>
+            <p class="text-muted small mb-0">Válassza ki a gépjármű kategóriáját, a hibajelenséget és jelölje be a pontos tartózkodási helyét a térképen. A rendszer azonnal rögzített árat kalkulál.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm p-4 rounded-4">
+            <div class="step-number-bubble">2</div>
+            <h5 class="fw-bold mb-2">Diszpécser & Mentő indítása</h5>
+            <p class="text-muted small mb-0">Központi diszpécserünk a járműve állapotának (pl. futóműhiba, árok) megfelelő leghatékonyabb, legközelebbi mentőegységet azonnal útnak indítja.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm p-4 rounded-4">
+            <div class="step-number-bubble">3</div>
+            <h5 class="fw-bold mb-2">Élő követés & Biztonságos szállítás</h5>
+            <p class="text-muted small mb-0">Telefonján valós időben nézheti a felmentőegység közeledését percre pontos érkezési idővel. Autóját a kívánt szervizbe vagy lakcímére szállítjuk.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fő tartalom: Interaktív mentéskérő & hibafa varázsló -->
+  <main class="container my-5" id="rescue-wizard">
+    <div class="text-center mb-4">
+      <span class="badge bg-warning text-dark px-3 py-2 fw-bold text-uppercase">Online Ügyintézés</span>
+      <h2 class="fw-bold mt-2">Mentési Megbízás Leadása</h2>
+      <p class="text-muted">Kövesse a lépéseket, a rendszer automatikusan kalkulálja az előzetes költséget!</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        
+        <!-- Wizard lépésjelző -->
+        <div class="wizard-progress">
+          <div class="wizard-step active" id="step-ind-1">1</div>
+          <div class="wizard-step" id="step-ind-2">2</div>
+          <div class="wizard-step" id="step-ind-3">3</div>
+          <div class="wizard-step" id="step-ind-4">4</div>
+        </div>
+
+        <div class="card custom-card p-4 p-md-5">
+          
+          <!-- 1. LÉPÉS: JÁRMŰ ÉS HIBAFA KIVÁLASZTÁSA -->
+          <div class="wizard-step-content" id="step-content-1">
+            <h4 class="fw-bold mb-3"><i class="bi bi-car-front text-primary"></i> 1. Lépés: Jármű típusa és a probléma jellege</h4>
+            
+            <label class="form-label fw-bold mt-2">Milyen járművet kell menteni?</label>
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-md-3">
+                <div class="selectable-card vehicle-card selected" data-value="Személyautó">
+                  <i class="bi bi-car-front-fill"></i>
+                  <h6 class="fw-bold mb-0">Személyautó</h6>
+                  <small class="text-muted">Normál személygépkocsi</small>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="selectable-card vehicle-card" data-value="SUV / Terepjáró">
+                  <i class="bi bi-truck-front-fill"></i>
+                  <h6 class="fw-bold mb-0">SUV / Crossover</h6>
+                  <small class="text-muted">Nagyobb önsúly</small>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="selectable-card vehicle-card" data-value="Furgon / Kisteherautó">
+                  <i class="bi bi-box-seam-fill"></i>
+                  <h6 class="fw-bold mb-0">Furgon / Kisteher</h6>
+                  <small class="text-muted">3.5 tonnáig</small>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="selectable-card vehicle-card" data-value="Motorkerékpár">
+                  <i class="bi bi-bicycle"></i>
+                  <h6 class="fw-bold mb-0">Motorkerékpár</h6>
+                  <small class="text-muted">Rögzített szállítás</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interaktív hibafa -->
+            <label class="form-label fw-bold">Mi történt a járművel? (Válassza ki a hibát)</label>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="selectable-card problem-card selected" data-value="FLATBED_TOW">
+                  <i class="bi bi-truck"></i>
+                  <h6 class="fw-bold">Platós autómentés</h6>
+                  <small class="text-muted">Motorhiba, nem indul, gurulóképes állapot.</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="selectable-card problem-card" data-value="WINCH_RESCUE">
+                  <i class="bi bi-compass"></i>
+                  <h6 class="fw-bold">Árokból mentés & Csörlőzés</h6>
+                  <small class="text-muted">Pályaelhagyás, árokba, hóba vagy sárba ragadt autó.</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="selectable-card problem-card" data-value="CRANE_RESCUE">
+                  <i class="bi bi-gear-wide-connected"></i>
+                  <h6 class="fw-bold">Futóműkár / Darus mentés</h6>
+                  <small class="text-muted">Kitört kerék, futóműhiba, görgős/darus mentés.</small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="selectable-card problem-card" data-value="ON_SITE_BATTERY">
+                  <i class="bi bi-battery-charging"></i>
+                  <h6 class="fw-bold">Helyszíni gyorssegély (Bikázás)</h6>
+                  <small class="text-muted">Lemerült akku indítása a helyszínen szállítás nélkül.</small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="selectable-card problem-card" data-value="ON_SITE_TIRE">
+                  <i class="bi bi-disc"></i>
+                  <h6 class="fw-bold">Helyszíni kerékcsere (Defekt)</h6>
+                  <small class="text-muted">Pótkerék felszerelése a helyszínen szállítás nélkül.</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+              <button type="button" class="btn btn-primary px-4 py-2" onclick="goToStep(2)">
+                Tovább a helyszínre <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. LÉPÉS: TÉRKÉPES HELYMEGHATÁROZÁS -->
+          <div class="wizard-step-content d-none" id="step-content-2">
+            <h4 class="fw-bold mb-3"><i class="bi bi-geo-alt-fill text-danger"></i> 2. Lépés: Helyszín kiválasztása a térképen</h4>
+            <p class="text-muted small">
+              Kattintson a térképre, vagy használja a GPS bemérést a lerobbant autó pontos koordinátáinak rögzítéséhez!
+            </p>
+
+            <div class="mb-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+              <button type="button" class="btn btn-outline-primary" id="locateMeBtn">
+                <i class="bi bi-crosshair"></i> Jelenlegi helyzetem bemérése (GPS)
+              </button>
+              <span class="badge bg-light text-dark border p-2">
+                Koordináták: <strong id="coordDisplay">47.4979, 19.0543</strong>
+              </span>
+            </div>
+
+            <div id="map" class="mb-4"></div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-bold"><i class="bi bi-geo-alt-fill text-danger"></i> Lerobbanás pontos helyszíne *</label>
+                <div class="input-group">
+                  <input type="text" id="pickupAddress" class="form-control" value="1051 Budapest, Deák Ferenc tér" placeholder="Cím vagy bökjön a térképre">
+                  <button type="button" class="btn btn-outline-secondary" id="searchPickupBtn" title="Cím keresése a térképen">
+                    <i class="bi bi-search"></i>
+                  </button>
+                </div>
+                <div class="form-text small" id="pickupStatusText">Kattintson a térképre vagy írja be a pontos címet!</div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-bold"><i class="bi bi-flag-fill text-success"></i> Hova szállítsuk a gépjárművet? (Célállomás) *</label>
+                <div class="input-group">
+                  <input type="text" id="dropoffAddress" class="form-control" placeholder="Pl. 1112 Budapest, Budaörsi út 45. vagy Autószerviz">
+                  <button type="button" class="btn btn-primary" id="calcDistanceBtn" title="Távolság kiszámítása">
+                    <i class="bi bi-calculator"></i> Számítás
+                  </button>
+                </div>
+                <div class="form-text small" id="dropoffStatusText">Adja meg a leadási címet a pontos távolság és díj számításához!</div>
+              </div>
+
+              <div class="col-12">
+                <div class="p-3 bg-light rounded border d-flex justify-content-between align-items-center mb-3">
+                  <div>
+                    <strong class="d-block"><i class="bi bi-signpost-split text-primary"></i> Kalkulált szállítási távolság:</strong>
+                    <small class="text-muted" id="distanceCalcDesc">A felvételi és célcím közúti távolsága alapján</small>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-primary fs-5 px-3 py-2" id="kmValueDisplay">15 km</span>
+                    <input type="hidden" id="estimatedKm" value="15">
+                  </div>
+                </div>
+
+                <!-- Automatikusan észlelt sürgősségi jelzés (a felhasználó nem tud visszaélni vele) -->
+                <div class="p-3 rounded border border-danger bg-danger bg-opacity-10 d-none" id="clientUrgentBanner">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="fs-2 text-danger"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                    <div>
+                      <strong class="text-danger d-block fs-6">Sürgősségi prioritás automatikusan aktiválva!</strong>
+                      <small class="text-dark d-block">
+                        A rendszer autópályát, autóutat vagy veszélyes gyorsforgalmi szakaszt észlelt a megadott helyszínen. A segélyhívást a diszpécsernél automatikusan a kiemelt várakozó lista elejére helyezzük.
+                      </small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-outline-secondary px-4" onclick="goToStep(1)">
+                <i class="bi bi-arrow-left"></i> Vissza
+              </button>
+              <button type="button" class="btn btn-primary px-4 py-2" onclick="goToStep(3)">
+                Tovább az adatokhoz <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. LÉPÉS: KAPCSOLATTARTÁSI ADATOK -->
+          <div class="wizard-step-content d-none" id="step-content-3">
+            <h4 class="fw-bold mb-3"><i class="bi bi-person-lines-fill text-primary"></i> 3. Lépés: Kapcsolattartási adatok</h4>
+            
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Az Ön teljes neve *</label>
+                <input type="text" id="clientName" class="form-control" placeholder="Pl. Kovács Gábor" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Telefonszám (A sofőr ezen hívja) *</label>
+                <input type="tel" id="clientPhone" class="form-control" placeholder="+36 30 123 4567" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Jármű forgalmi rendszáma *</label>
+                <input type="text" id="vehiclePlate" class="form-control text-uppercase" placeholder="Pl. ABC-123 vagy AA-BB-123" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">E-mail cím (visszaigazoláshoz)</label>
+                <input type="email" id="clientEmail" class="form-control" placeholder="kovacs@pelda.hu">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Egyéb fontos megjegyzés a helyszínről vagy az autóról</label>
+                <textarea id="problemNotes" class="form-control" rows="3" placeholder="Pl. a kerekek be vannak fordulva, szűk utcában állunk..."></textarea>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-outline-secondary px-4" onclick="goToStep(2)">
+                <i class="bi bi-arrow-left"></i> Vissza
+              </button>
+              <button type="button" class="btn btn-primary px-4 py-2" onclick="goToStep(4)">
+                Összegzés és díjkalkuláció <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. LÉPÉS: ÖSSZESÍTÉS ÉS MEGERŐSÍTÉS -->
+          <div class="wizard-step-content d-none" id="step-content-4">
+            <h4 class="fw-bold mb-3"><i class="bi bi-check2-circle text-success"></i> 4. Lépés: Mentés megerősítése & Díjkalkuláció</h4>
+            
+            <div class="row g-4 mb-4">
+              <div class="col-md-7">
+                <div class="p-3 bg-light rounded-3 border">
+                  <h6 class="fw-bold text-muted text-uppercase mb-3">Mentési adatok</h6>
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    <li><strong>Jármű:</strong> <span id="summaryVehicle">-</span></li>
+                    <li><strong>Mentés jellege:</strong> <span id="summaryProblem">-</span></li>
+                    <li><strong>Felvételi helyszín:</strong> <span id="summaryPickup">-</span></li>
+                    <li><strong>Leadási cím:</strong> <span id="summaryDropoff">-</span></li>
+                    <li><strong>Kapcsolattartó:</strong> <span id="summaryClient">-</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-md-5">
+                <div class="p-4 bg-primary text-white rounded-3 shadow-sm h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <h6 class="text-uppercase text-warning fw-bold mb-3">Előzetes díjkalkuláció</h6>
+                    <div class="d-flex justify-content-between mb-2">
+                      <span class="opacity-75">Alapdíj:</span>
+                      <strong id="estimatedBaseDisplay">- Ft</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                      <span class="opacity-75">Km díj:</span>
+                      <strong id="estimatedKmCostDisplay">- Ft</strong>
+                    </div>
+                    <hr class="border-light opacity-25">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="fs-5">Várható végösszeg:</span>
+                      <h3 class="fw-bold text-warning mb-0" id="estimatedTotalDisplay">0 Ft</h3>
+                    </div>
+                  </div>
+                  <small class="text-white-50 mt-3 d-block">
+                    * A kalkulált ár tájékoztató jellegű, tartalmazza az ÁFA-t és a helyszínre érkezés díját.
+                  </small>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-outline-secondary px-4" onclick="goToStep(3)">
+                <i class="bi bi-arrow-left"></i> Vissza
+              </button>
+              <button type="button" class="btn btn-emergency btn-lg px-4" id="submitRescueBtn">
+                <i class="bi bi-send-check"></i> Mentés azonnali megerősítése
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sikeres mentés felugró ablak (Modal) -->
+  <div class="modal fade" id="successModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow-lg border-0">
+        <div class="modal-header bg-success text-white py-3">
+          <h5 class="modal-title fw-bold"><i class="bi bi-check-circle-fill me-2"></i> Mentési kérés sikeresen rögzítve!</h5>
+        </div>
+        <div class="modal-body text-center p-4">
+          <p class="mb-3 text-secondary">A diszpécserközpontunk fogadta a bejelentést, a legközelebbi mentőegység kijelölése folyamatban van.</p>
+          
+          <!-- Kiemelt Nyomkövetési Kód Doboz Másolás Gombbal -->
+          <div class="p-3 bg-light border rounded-3 my-3">
+            <small class="text-muted text-uppercase fw-bold d-block">Az Ön egyedi nyomkövetési kódja:</small>
+            <div class="d-flex align-items-center justify-content-center gap-2 my-2">
+              <span class="fs-2 fw-bold text-primary font-monospace" id="successRescueCode">REC-XXXX</span>
+              <button type="button" class="btn btn-outline-secondary btn-sm px-3" id="copyCodeBtn" onclick="copyRescueCodeToClipboard()" title="Kód másolása vágólapra">
+                <i class="bi bi-copy"></i> Másolás
+              </button>
+            </div>
+            <small class="text-muted d-block" id="copyStatusNotice">Őrizze meg a kódot a mentőautó élő követéséhez!</small>
+          </div>
+
+          <!-- E-mail & SMS értesítés doboz -->
+          <div class="alert alert-info text-start p-3 mb-0 small" id="emailNotificationAlert">
+            <div class="d-flex align-items-start gap-2">
+              <i class="bi bi-envelope-check-fill fs-5 text-info mt-1"></i>
+              <div>
+                <strong class="d-block text-dark">E-mail visszaigazolás elküldve!</strong>
+                <span class="text-muted d-block" id="emailRecipientNotice">
+                  A mentési linket elküldtük az Ön címére, így ha véletlenül kilépne az oldalról, bármikor visszatérhet az élő nyomkövetéshez.
+                </span>
+                <button type="button" class="btn btn-link btn-sm p-0 mt-1 text-decoration-none fw-semibold" onclick="openEmailPreviewModal()">
+                  <i class="bi bi-eye"></i> E-mail megerősítés megtekintése
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between bg-light px-4 py-3">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+            Bezárás
+          </button>
+          <a href="#" class="btn btn-primary px-4 fw-bold" id="trackLinkBtn">
+            <i class="bi bi-geo-alt-fill me-1"></i> Ugrás a nyomkövetéshez
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E-mail Megerősítés Előnézet Modal -->
+  <div class="modal fade" id="emailPreviewModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow border-0">
+        <div class="modal-header bg-dark text-white py-2">
+          <small class="fw-bold"><i class="bi bi-envelope-paper me-1 text-warning"></i> Automatikus Értesítő Rendszer &bull; FlashRescue Kft.</small>
+          <button type="button" class="btn-close btn-close-white btn-sm" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4 bg-light">
+          <!-- E-mail fejléc mockup -->
+          <div class="bg-white p-3 rounded border mb-3 small">
+            <div><strong class="text-muted">Feladó:</strong> FlashRescue 0-24 Mentésközpont &lt;ugyelet@flashrescue.hu&gt;</div>
+            <div><strong class="text-muted">Címzett:</strong> <span id="emailModalRecipient">-</span></div>
+            <div><strong class="text-muted">Tárgy:</strong> <span class="fw-bold text-dark">Mentési megbízás rögzítve &bull; Élő nyomkövetés</span></div>
+          </div>
+          <!-- E-mail törzs mockup -->
+          <div class="bg-white p-4 rounded border shadow-sm">
+            <div class="text-center border-bottom pb-3 mb-3">
+              <h4 class="fw-bold text-primary mb-0">FLASH<span class="text-warning">RESCUE</span></h4>
+              <small class="text-muted">0-24 Autómentő és Segélyszolgálat</small>
+            </div>
+            <p>Tisztelt <strong id="emailModalClientName">Ügyfelünk</strong>!</p>
+            <p class="text-muted small">Köszönjük megkeresését. Mentési igényét a központi diszpécserközpontunk rögzítette. Az alábbi adatokkal azonosíthatja megbízását:</p>
+            
+            <div class="p-3 bg-light rounded text-center my-3 border">
+              <small class="text-muted text-uppercase fw-bold d-block">Az Ön mentési kódja:</small>
+              <h3 class="text-primary fw-bold my-1 font-monospace" id="emailModalCode">REC-XXXX</h3>
+              <small class="text-muted">Jármű: <span id="emailModalPlate" class="fw-bold">-</span></small>
+            </div>
+
+            <div class="text-center my-3">
+              <a href="#" id="emailModalTrackBtn" class="btn btn-warning fw-bold px-4 py-2 text-dark shadow-sm">
+                <i class="bi bi-geo-alt-fill"></i> Élő Nyomkövetés Megnyitása
+              </a>
+            </div>
+
+            <p class="small text-muted mb-0">
+              Kérdés vagy sürgős változás esetén hívja a 0-24 diszpécserünket: <strong>+36 70 675 1503</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Szolgáltatásaink és gépparkunk szekció -->
+  <section class="py-5 bg-white border-top border-bottom" id="services-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge bg-warning text-dark px-3 py-2 fw-bold text-uppercase">Szolgáltatási Területek</span>
+        <h2 class="fw-bold mt-2">Professzionális Géppark Minden Helyzetre</h2>
+        <p class="text-muted">Nem létezik megoldhatatlan feladat: felkészült sofőrjeink és speciális járműveink garantálják a sérülésmentes mentést.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- 1. Kártya: Platós mentés -->
+        <div class="col-md-6 col-lg-3">
+          <div class="service-showcase-card shadow-sm">
+            <div class="service-img-wrapper">
+              <img src="img/service-flatbed.svg" alt="Platós autómentés">
+              <span class="service-badge-pill">Legnépszerűbb</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <h5 class="fw-bold mb-2"><i class="bi bi-truck text-primary"></i> Platós Autómentés</h5>
+              <p class="text-muted small flex-grow-1">
+                Hidraulikus lecsúszóplatós mentőautók személygépkocsik, SUV-ok, kisbuszok és sportautók kíméletes, sérülésmentes szállításához.
+              </p>
+              <ul class="list-unstyled small text-secondary mb-3">
+                <li><i class="bi bi-check2-circle text-success me-1"></i> Alacsony hasmagasságú autóknak is</li>
+                <li><i class="bi bi-check2-circle text-success me-1"></i> 3.5 tonnáig azonnali indulás</li>
+              </ul>
+              <button type="button" class="btn btn-outline-primary btn-sm mt-auto fw-bold" onclick="selectProblemAndScroll('FLATBED_TOW')">
+                <i class="bi bi-arrow-down-circle"></i> Kiválasztás & Mentés
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Kártya: Árokból mentés & Csörlőzés -->
+        <div class="col-md-6 col-lg-3">
+          <div class="service-showcase-card shadow-sm">
+            <div class="service-img-wrapper">
+              <img src="img/service-winch.svg" alt="Árokból mentés">
+              <span class="service-badge-pill bg-danger">Nehéz terep</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <h5 class="fw-bold mb-2"><i class="bi bi-compass text-danger"></i> Árokból Mentés</h5>
+              <p class="text-muted small flex-grow-1">
+                Elakadt, hóban megcsúszott, rézsűre futott vagy felborult gépjárművek biztonságos kihúzása nagyteljesítményű hidraulikus csörlőkkel.
+              </p>
+              <ul class="list-unstyled small text-secondary mb-3">
+                <li><i class="bi bi-check2-circle text-success me-1"></i> 8-10 tonnás csörlőerő</li>
+                <li><i class="bi bi-check2-circle text-success me-1"></i> Terepjáró mentőegységek</li>
+              </ul>
+              <button type="button" class="btn btn-outline-danger btn-sm mt-auto fw-bold" onclick="selectProblemAndScroll('WINCH_RESCUE')">
+                <i class="bi bi-arrow-down-circle"></i> Kiválasztás & Mentés
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Kártya: Futóműhiba & Darus mentés -->
+        <div class="col-md-6 col-lg-3">
+          <div class="service-showcase-card shadow-sm">
+            <div class="service-img-wrapper">
+              <img src="img/service-crane.svg" alt="Futóműhibás mentés">
+              <span class="service-badge-pill bg-warning text-dark">Speciális</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <h5 class="fw-bold mb-2"><i class="bi bi-gear-wide-connected text-warning"></i> Futóműhibás Mentés</h5>
+              <p class="text-muted small flex-grow-1">
+                Kitört kerék, megszorult automata váltó vagy kormányzási képtelenség esetén speciális görgős mentőkocsikkal mozgatjuk az autót.
+              </p>
+              <ul class="list-unstyled small text-secondary mb-3">
+                <li><i class="bi bi-check2-circle text-success me-1"></i> Dolly kocsik blokkolt kerékhez</li>
+                <li><i class="bi bi-check2-circle text-success me-1"></i> Balesetes roncsok mozgatása</li>
+              </ul>
+              <button type="button" class="btn btn-outline-warning text-dark btn-sm mt-auto fw-bold" onclick="selectProblemAndScroll('CRANE_RESCUE')">
+                <i class="bi bi-arrow-down-circle"></i> Kiválasztás & Mentés
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Kártya: Helyszíni Gyorssegély -->
+        <div class="col-md-6 col-lg-3">
+          <div class="service-showcase-card shadow-sm">
+            <div class="service-img-wrapper">
+              <img src="img/service-roadside.svg" alt="Helyszíni gyorssegély">
+              <span class="service-badge-pill bg-success">Helyben orvosolható</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <h5 class="fw-bold mb-2"><i class="bi bi-tools text-success"></i> Helyszíni Gyorssegély</h5>
+              <p class="text-muted small flex-grow-1">
+                Nem feltétlenül kell elszállítani az autót! Helyszíni bikázás (12V/24V), defekt miatti kerékcsere vagy üzemanyagpótlás pár perc alatt.
+              </p>
+              <ul class="list-unstyled small text-secondary mb-3">
+                <li><i class="bi bi-check2-circle text-success me-1"></i> Nagy kapacitású indítóbooster</li>
+                <li><i class="bi bi-check2-circle text-success me-1"></i> Félretankolás orvoslása</li>
+              </ul>
+              <button type="button" class="btn btn-outline-success btn-sm mt-auto fw-bold" onclick="selectProblemAndScroll('ON_SITE_BATTERY')">
+                <i class="bi bi-arrow-down-circle"></i> Kiválasztás & Mentés
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lábléc -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h5 class="text-white fw-bold"><i class="bi bi-truck text-warning"></i> FLASHRESCUE Kft.</h5>
+          <p class="small text-muted mb-2">Non-stop autómentés és műszaki segélyszolgálat kiemelten <strong>Zala vármegyében</strong> (Zalaegerszeg, Nagykanizsa, Keszthely, Hévíz, Balaton térsége) és <strong>országosan</strong>.</p>
+          <p class="small mb-0"><strong>Központ:</strong> Zalaegerszeg / Keszthely | <strong>Diszpécser:</strong> +36 70 675 1503 | <strong>E-mail:</strong> ugyelet@flashrescue.hu</p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-white fw-bold mb-3">Gyorslinkek</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="#rescue-wizard">Online mentéskérés</a></li>
+            <li><a href="#services-section">Szolgáltatások & Géppark</a></li>
+            <li><a href="tracking.html">Élő GPS nyomkövetés</a></li>
+            <li><a href="dispatcher.html">Diszpécser központ</a></li>
+          </ul>
+        </div>
+            <li><a href="tracking.html">Élő GPS nyomkövetés</a></li>
+            <li><a href="dispatcher.html">Diszpécser központ</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-white fw-bold mb-3">Szakmai Vizsga 2026</h6>
+          <p class="small text-muted">
+            Készítette: <strong>Bognár Dávid & Horváth Ádám</strong><br>
+            Szoftverfejlesztő és -tesztelő technikus vizsgaremek.
+          </p>
+        </div>
+      </div>
+      <hr class="border-secondary mt-4 mb-3">
+      <div class="text-center small text-muted">
+        &copy; 2026 FlashRescue Autómentő Rendszer. Minden jog fenntartva.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: Bootstrap, Leaflet, Mock data, API & Wizard -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/wizard.js"></script>
+</body>
+</html>

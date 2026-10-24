@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgCrane" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="craneYellow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="carBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="360" fill="url(#bgCrane)"/>
+
+  <!-- Road -->
+  <rect x="0" y="270" width="600" height="90" fill="#0b1120"/>
+  <path d="M20 315 L100 315 M150 315 L230 315 M280 315 L360 315 M410 315 L490 315 M540 315 L620 315" stroke="#eab308" stroke-width="4" stroke-dasharray="25 15" opacity="0.5"/>
+
+  <!-- Crane Recovery Truck (Left side) -->
+  <path d="M50 270 L50 170 L140 170 L190 200 L210 215 L210 270 Z" fill="url(#craneYellow)"/>
+  <path d="M140 176 L182 202 L140 202 Z" fill="#0f172a"/>
+  <!-- Strobe on cab -->
+  <rect x="75" y="162" width="30" height="8" rx="3" fill="#f59e0b"/>
+  <circle cx="82" cy="166" r="3" fill="#fff"/>
+  <circle cx="98" cy="166" r="3" fill="#fff"/>
+  <ellipse cx="90" cy="160" rx="25" ry="10" fill="#f59e0b" opacity="0.4"/>
+  <!-- Wheels -->
+  <circle cx="85" cy="275" r="22" fill="#020617"/>
+  <circle cx="85" cy="275" r="9" fill="#94a3b8"/>
+  <circle cx="170" cy="275" r="22" fill="#020617"/>
+  <circle cx="170" cy="275" r="9" fill="#94a3b8"/>
+
+  <!-- Heavy Hydraulic Crane Arm -->
+  <!-- Base Turret -->
+  <rect x="40" y="210" width="25" height="40" fill="#334155"/>
+  <!-- Main Boom (Angled upwards) -->
+  <line x1="50" y1="210" x2="220" y2="90" stroke="#ca8a04" stroke-width="14" stroke-linecap="round"/>
+  <line x1="50" y1="210" x2="220" y2="90" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Extension Jib (Angled over the car) -->
+  <line x1="220" y1="90" x2="410" y2="120" stroke="#ca8a04" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="220" cy="90" r="10" fill="#475569"/>
+  <!-- Hydraulic Rams -->
+  <line x1="75" y1="230" x2="160" y2="135" stroke="#94a3b8" stroke-width="6"/>
+  <!-- Crane Hook & Lifting Straps -->
+  <circle cx="410" cy="120" r="7" fill="#475569"/>
+  <line x1="410" y1="120" x2="410" y2="175" stroke="#ffffff" stroke-width="3"/>
+  <!-- Lifting cross-beam -->
+  <rect x="340" y="175" width="140" height="6" fill="#f59e0b" rx="2"/>
+  <!-- Wheel lift straps going down to car wheels -->
+  <line x1="350" y1="181" x2="350" y2="245" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="470" y1="181" x2="470" y2="245" stroke="#f59e0b" stroke-width="3"/>
+
+  <!-- The Car with damaged front suspension (lifted up) -->
+  <g transform="translate(320, 190)">
+    <!-- Car Body (Slightly tilted) -->
+    <path d="M0 45 L35 15 L125 15 L165 40 L185 45 L185 68 L0 68 Z" fill="url(#carBlue)"/>
+    <path d="M40 19 L80 19 L80 40 L28 40 Z" fill="#0f172a"/>
+    <path d="M88 19 L120 19 L150 40 L88 40 Z" fill="#0f172a"/>
+    <!-- Broken front wheel (Tilted / Dolly skates) -->
+    <rect x="22" y="65" width="28" height="10" rx="3" fill="#f59e0b"/>
+    <circle cx="28" cy="78" r="6" fill="#020617"/>
+    <circle cx="44" cy="78" r="6" fill="#020617"/>
+    <!-- Rear normal wheel on ground -->
+    <circle cx="150" cy="70" r="18" fill="#020617"/>
+    <circle cx="150" cy="70" r="8" fill="#94a3b8"/>
+  </g>
+
+  <!-- Title Pill Watermark -->
+  <g transform="translate(30, 45)">
+    <rect width="200" height="34" rx="17" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)"/>
+    <text x="18" y="22" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13" fill="#f8fafc" letter-spacing="1">FUTÓMŰHIBÁS MENTÉS</text>
+  </g>
+</svg>

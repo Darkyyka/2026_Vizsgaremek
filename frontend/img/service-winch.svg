@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgWinch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b0712"/>
+      <stop offset="50%" stop-color="#1f2937"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="truckOrange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="carRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="360" fill="url(#bgWinch)"/>
+
+  <!-- Incline / Ditch Terrain -->
+  <path d="M0 360 L0 230 L280 230 L450 310 L600 310 L600 360 Z" fill="#111827"/>
+  <path d="M280 230 L450 310" stroke="#ef4444" stroke-width="3" stroke-dasharray="10 6" opacity="0.4"/>
+
+  <!-- Heavy Recovery 4x4 Vehicle on Top Road -->
+  <path d="M70 230 L70 160 L140 160 L200 180 L230 195 L230 230 Z" fill="url(#truckOrange)"/>
+  <path d="M140 165 L190 182 L140 182 Z" fill="#0f172a"/>
+  <!-- Strobe on top -->
+  <rect x="90" y="152" width="30" height="8" rx="3" fill="#f59e0b"/>
+  <ellipse cx="105" cy="150" rx="25" ry="10" fill="#f59e0b" opacity="0.4"/>
+  <!-- Wheels 4x4 -->
+  <circle cx="110" cy="235" r="22" fill="#030712"/>
+  <circle cx="110" cy="235" r="9" fill="#9ca3af"/>
+  <circle cx="195" cy="235" r="22" fill="#030712"/>
+  <circle cx="195" cy="235" r="9" fill="#9ca3af"/>
+  
+  <!-- Heavy Winch Boom & Cable on the back of truck -->
+  <!-- Boom Structure -->
+  <polygon points="50,170 70,170 70,220 50,220" fill="#475569"/>
+  <line x1="50" y1="180" x2="20" y2="160" stroke="#f59e0b" stroke-width="8"/>
+  <line x1="70" y1="210" x2="20" y2="160" stroke="#64748b" stroke-width="5"/>
+  <circle cx="20" cy="160" r="6" fill="#cbd5e1"/>
+  
+  <!-- Pulley wheel & Winch Steel Cable to the ditch -->
+  <!-- The high-tension steel cable -->
+  <line x1="20" y1="160" x2="380" y2="280" stroke="#ffffff" stroke-width="4"/>
+  <line x1="20" y1="160" x2="380" y2="280" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 3"/>
+
+  <!-- Sparks at winch hook -->
+  <circle cx="380" cy="280" r="5" fill="#fef08a"/>
+  <line x1="380" y1="280" x2="395" y2="270" stroke="#f59e0b" stroke-width="2"/>
+  <line x1="380" y1="280" x2="390" y2="292" stroke="#f59e0b" stroke-width="2"/>
+
+  <!-- Stranded Car down in the ditch (Tilted) -->
+  <g transform="translate(370, 240) rotate(18)">
+    <path d="M0 40 L35 10 L115 10 L155 35 L175 40 L175 60 L0 60 Z" fill="url(#carRed)"/>
+    <path d="M40 14 L75 14 L75 35 L25 35 Z" fill="#0f172a"/>
+    <path d="M82 14 L110 14 L140 35 L82 35 Z" fill="#0f172a"/>
+    <circle cx="35" cy="60" r="16" fill="#030712"/>
+    <circle cx="35" cy="60" r="6" fill="#9ca3af"/>
+    <circle cx="145" cy="60" r="16" fill="#030712"/>
+    <circle cx="145" cy="60" r="6" fill="#9ca3af"/>
+  </g>
+
+  <!-- Title Pill Watermark -->
+  <g transform="translate(30, 45)">
+    <rect width="180" height="34" rx="17" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)"/>
+    <text x="20" y="22" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13" fill="#f8fafc" letter-spacing="1">ÁROKBÓL MENTÉS</text>
+  </g>
+</svg>

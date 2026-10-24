@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgFlatbed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2b48"/>
+      <stop offset="50%" stop-color="#163e68"/>
+      <stop offset="100%" stop-color="#0b1929"/>
+    </linearGradient>
+    <linearGradient id="truckYellow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="carSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="bedSteel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="360" fill="url(#bgFlatbed)"/>
+
+  <!-- Tech Grid Lines -->
+  <path d="M0 260 L600 260 M0 290 L600 290 M0 320 L600 320" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
+  <path d="M100 0 L100 360 M200 0 L200 360 M300 0 L300 360 M400 0 L400 360 M500 0 L500 360" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+
+  <!-- Road -->
+  <rect x="0" y="270" width="600" height="90" fill="#091422"/>
+  <path d="M20 315 L100 315 M150 315 L230 315 M280 315 L360 315 M410 315 L490 315 M540 315 L620 315" stroke="#f59e0b" stroke-width="4" stroke-dasharray="25 15" opacity="0.6"/>
+
+  <!-- Flatbed Platform (Tilted Slidebed) -->
+  <polygon points="120,245 440,205 440,225 120,265" fill="url(#bedSteel)"/>
+  <rect x="110" y="258" width="330" height="7" fill="#334155" rx="3"/>
+
+  <!-- Vehicle on bed (Sleek sedan) -->
+  <!-- Car Body -->
+  <path d="M220 205 L255 165 L345 165 L385 190 L405 195 L405 210 L195 236 L195 218 Z" fill="url(#carSilver)"/>
+  <!-- Car Windows -->
+  <path d="M260 170 L300 170 L300 195 L245 202 Z" fill="#0f2b48" opacity="0.85"/>
+  <path d="M308 170 L340 170 L370 192 L308 195 Z" fill="#0f2b48" opacity="0.85"/>
+  <!-- Wheels on bed -->
+  <circle cx="230" cy="225" r="16" fill="#1e293b"/>
+  <circle cx="230" cy="225" r="7" fill="#94a3b8"/>
+  <circle cx="365" cy="208" r="16" fill="#1e293b"/>
+  <circle cx="365" cy="208" r="7" fill="#94a3b8"/>
+  <!-- Wheel Tie-down straps -->
+  <line x1="210" y1="240" x2="230" y2="218" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="345" y1="223" x2="365" y2="201" stroke="#f59e0b" stroke-width="3"/>
+
+  <!-- Tow Truck (Cab on the right) -->
+  <!-- Cab body -->
+  <path d="M430 250 L430 150 L480 150 L530 190 L550 205 L550 270 L430 270 Z" fill="url(#truckYellow)"/>
+  <!-- Cab Window -->
+  <path d="M485 158 L522 190 L485 190 Z" fill="#1e293b"/>
+  <path d="M445 158 L478 158 L478 190 L445 190 Z" fill="#1e293b"/>
+  <!-- Headlight -->
+  <polygon points="545,215 550,215 550,230 545,230" fill="#fef08a"/>
+  <!-- Light Beam glow -->
+  <polygon points="550,215 600,195 600,265 550,230" fill="#fef08a" opacity="0.15"/>
+  <!-- Amber Strobe bar on roof -->
+  <rect x="445" y="142" width="35" height="8" rx="3" fill="#f59e0b"/>
+  <circle cx="452" cy="146" r="3" fill="#fff"/>
+  <circle cx="472" cy="146" r="3" fill="#fff"/>
+  <!-- Strobe glow -->
+  <ellipse cx="462" cy="140" rx="30" ry="12" fill="#f59e0b" opacity="0.4"/>
+
+  <!-- Truck Wheels -->
+  <!-- Rear dual wheels -->
+  <circle cx="390" cy="275" r="24" fill="#0f172a"/>
+  <circle cx="390" cy="275" r="11" fill="#64748b"/>
+  <!-- Front wheel -->
+  <circle cx="505" cy="275" r="24" fill="#0f172a"/>
+  <circle cx="505" cy="275" r="11" fill="#64748b"/>
+  <!-- Hydraulic piston -->
+  <line x1="380" y1="265" x2="350" y2="215" stroke="#94a3b8" stroke-width="6"/>
+  <line x1="375" y1="260" x2="355" y2="225" stroke="#f59e0b" stroke-width="3"/>
+
+  <!-- Title Pill Watermark -->
+  <g transform="translate(30, 45)">
+    <rect width="180" height="34" rx="17" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)"/>
+    <text x="20" y="22" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13" fill="#f8fafc" letter-spacing="1">PLATÓS MENTÉS</text>
+  </g>
+</svg>
