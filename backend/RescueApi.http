@@ -1,0 +1,6 @@
+@RescueApi_HostAddress = http://localhost:5116
+
+GET {{RescueApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
