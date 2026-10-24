@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bejelentkezés - FlashRescue Diszpécser Központ</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0b1929 0%, #0f2b48 100%);
+      padding: 1.5rem;
+    }
+    .login-card {
+      max-width: 440px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-card">
+      <div class="text-center mb-4">
+        <a href="index.html" class="d-inline-flex align-items-center gap-2 text-decoration-none text-dark mb-2">
+          <i class="bi bi-truck text-warning fs-1"></i>
+          <span class="fs-3 fw-bold">FLASH<span class="text-warning">RESCUE</span></span>
+        </a>
+        <h5 class="fw-bold text-muted">Diszpécser és Adminisztráció</h5>
+        <small class="text-muted">Kérjük, adja meg a belépési adatait a vezérlőpulthoz!</small>
+      </div>
+
+      <div id="loginErrorAlert" class="alert alert-danger d-none py-2 small" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i> Hibás felhasználónév vagy jelszó!
+      </div>
+
+      <form id="loginForm">
+        <div class="mb-3">
+          <label class="form-label fw-bold">Felhasználónév vagy E-mail</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" id="usernameInput" class="form-control" placeholder="pl. diszpecser vagy admin" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold">Jelszó</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-key"></i></span>
+            <input type="password" id="passwordInput" class="form-control" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mb-3 shadow-sm" id="submitLoginBtn">
+          <i class="bi bi-box-arrow-in-right"></i> Bejelentkezés
+        </button>
+
+        <div class="text-center">
+          <a href="index.html" class="text-decoration-none small text-muted">
+            <i class="bi bi-arrow-left"></i> Vissza az ügyféloldalra
+          </a>
+        </div>
+      </form>
+
+      <!-- Segítség a vizsgára / teszteléshez -->
+      <div class="mt-4 p-3 bg-light rounded-3 border small">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <strong class="text-muted text-uppercase" style="font-size: 0.75rem;">Teszt felhasználók:</strong>
+          <span class="badge bg-secondary">Demo</span>
+        </div>
+        <div class="d-flex justify-content-between mt-2">
+          <span><strong>diszpecser</strong> / <code>rescue2026</code></span>
+          <button type="button" class="btn btn-link btn-sm p-0" onclick="fillCredentials('diszpecser', 'rescue2026')">Kitöltés</button>
+        </div>
+        <div class="d-flex justify-content-between mt-1">
+          <span><strong>admin</strong> / <code>admin123</code></span>
+          <button type="button" class="btn btn-link btn-sm p-0" onclick="fillCredentials('admin', 'admin123')">Kitöltés</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    // Gyors demo kitöltés a vizsgáztatók előtt
+    function fillCredentials(user, pass) {
+      document.getElementById('usernameInput').value = user;
+      document.getElementById('passwordInput').value = pass;
+    }
+
+    // Bejelentkezés kezelése
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('usernameInput').value.trim();
+      const pass = document.getElementById('passwordInput').value.trim();
+      const errorAlert = document.getElementById('loginErrorAlert');
+
+      // Validáció (Diszpécser vagy Admin fiókok)
+      if ((user === 'diszpecser' && pass === 'rescue2026') || (user === 'admin' && pass === 'admin123')) {
+        const sessionUser = {
+          username: user,
+          fullName: user === 'admin' ? 'Bognár Dávid (Rendszergazda)' : 'Horváth Ádám (Diszpécser)',
+          role: user === 'admin' ? 'Admin' : 'Dispatcher',
+          loginTime: new Date().toISOString()
+        };
+        localStorage.setItem('rescue_auth_user', JSON.stringify(sessionUser));
+        window.location.href = 'dispatcher.html';
+      } else {
+        errorAlert.classList.remove('d-none');
+      }
+    });
+
+    // Ha már be van lépve, egyből a vezérlőpultra dobjuk
+    if (localStorage.getItem('rescue_auth_user')) {
+      window.location.href = 'dispatcher.html';
+    }
+  </script>
+</body>
+</html>

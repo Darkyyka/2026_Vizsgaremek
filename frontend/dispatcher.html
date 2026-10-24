@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diszpécser Vezérlőpult - FlashRescue</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Egyedi stílusok -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+  <!-- Felső navigáció -->
+  <nav class="navbar navbar-dark bg-dark py-2 px-3 shadow-sm border-bottom border-warning">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="dispatcher.html">
+        <i class="bi bi-shield-check text-warning fs-4"></i>
+        <span class="fw-bold">FLASHRESCUE <span class="badge bg-warning text-dark fw-bold">Diszpécser Központ</span></span>
+      </a>
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-outline-warning btn-sm" onclick="playNotificationSound('alert')" title="Értesítési hang tesztelése">
+          <i class="bi bi-volume-up-fill"></i>
+        </button>
+        <a href="index.html" class="btn btn-outline-light btn-sm">
+          <i class="bi bi-box-arrow-up-right"></i> Ügyféloldal
+        </a>
+        <div class="text-white-50 small d-none d-md-block" id="loggedInUserDisplay">
+          <i class="bi bi-person-circle"></i> Bejelentkezve: <strong>Diszpécser #01</strong>
+        </div>
+        <button class="btn btn-outline-danger btn-sm" onclick="handleLogout()" title="Kijelentkezés a rendszerből">
+          <i class="bi bi-box-arrow-right"></i> Kilépés
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid py-4 px-lg-4">
+    
+    <!-- KPI Mutatók -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-xl-3">
+        <div class="card custom-card p-3 border-start border-primary border-4">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <span class="text-muted small text-uppercase fw-bold">Összes eset</span>
+              <h2 class="fw-bold mb-0 text-primary" id="kpiTotal">0</h2>
+            </div>
+            <i class="bi bi-journal-text fs-1 text-primary opacity-50"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card custom-card p-3 border-start border-warning border-4">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <span class="text-muted small text-uppercase fw-bold">Új, kiosztandó</span>
+              <h2 class="fw-bold mb-0 text-warning" id="kpiPending">0</h2>
+            </div>
+            <i class="bi bi-exclamation-triangle fs-1 text-warning opacity-50"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card custom-card p-3 border-start border-info border-4">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <span class="text-muted small text-uppercase fw-bold">Mentés folyamatban</span>
+              <h2 class="fw-bold mb-0 text-info" id="kpiInProgress">0</h2>
+            </div>
+            <i class="bi bi-truck fs-1 text-info opacity-50"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card custom-card p-3 border-start border-success border-4">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <span class="text-muted small text-uppercase fw-bold">Sikeresen befejezve</span>
+              <h2 class="fw-bold mb-0 text-success" id="kpiCompleted">0</h2>
+            </div>
+            <i class="bi bi-check-circle fs-1 text-success opacity-50"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      
+      <!-- Fő táblázat (Mentési kérelmek kezelése) -->
+      <div class="col-xl-9">
+        <div class="card custom-card p-3">
+          
+          <!-- Keresés és szűrők -->
+          <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+            <div class="btn-group btn-group-sm" role="group">
+              <button type="button" class="btn btn-outline-secondary filter-btn active" data-filter="ALL">Összes</button>
+              <button type="button" class="btn btn-outline-secondary filter-btn" data-filter="PENDING">Új kérések</button>
+              <button type="button" class="btn btn-outline-secondary filter-btn" data-filter="IN_PROGRESS">Folyamatban</button>
+              <button type="button" class="btn btn-outline-secondary filter-btn" data-filter="COMPLETED">Befejezett</button>
+            </div>
+
+            <div class="d-flex gap-2" style="max-width: 480px; width: 100%;">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="text" id="tableSearchInput" class="form-control" placeholder="Keresés név, kód, rendszám...">
+              </div>
+              <button type="button" class="btn btn-outline-success btn-sm text-nowrap" onclick="exportToCsv()" title="Táblázat letöltése Excel/CSV-be">
+                <i class="bi bi-file-earmark-excel"></i> Export
+              </button>
+              <button type="button" class="btn btn-warning btn-sm text-nowrap fw-bold" data-bs-toggle="modal" data-bs-target="#manualOrderModal">
+                <i class="bi bi-telephone-inbound-fill"></i> Telefonos felvétel
+              </button>
+            </div>
+          </div>
+
+          <!-- Táblázat -->
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                  <th>Kód</th>
+                  <th>Ügyfél</th>
+                  <th>Jármű</th>
+                  <th>Helyszín</th>
+                  <th>Állapot</th>
+                  <th>Kijelölt sofőr</th>
+                  <th class="text-end">Költség</th>
+                  <th class="text-end">Művelet</th>
+                </tr>
+              </thead>
+              <tbody id="requestsTableBody">
+                <!-- Dinamikusan tölti fel a dispatcher.js -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Jobb oldali sáv: Sofőrök és Járműflotta állapota -->
+      <div class="col-xl-3">
+        <!-- Sofőrök -->
+        <div class="card custom-card p-3 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold text-uppercase text-muted mb-0">
+              <i class="bi bi-people-fill text-primary"></i> Sofőrök készenléte
+            </h6>
+            <button class="btn btn-outline-primary btn-sm px-2 py-0" onclick="openDriverManagementModal()" title="Sofőrök kezelése, szabadságolása és új felvétele">
+              <i class="bi bi-person-gear"></i> Kezelés
+            </button>
+          </div>
+          <ul class="list-group list-group-flush small" id="driverFleetList">
+            <!-- Dinamikus sofőr lista -->
+          </ul>
+        </div>
+
+        <!-- Mentőautó flotta -->
+        <div class="card custom-card p-3">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold text-uppercase text-muted mb-0">
+              <i class="bi bi-truck text-warning"></i> Mentőjármű Flotta
+            </h6>
+            <button class="btn btn-outline-warning btn-sm px-2 py-0 text-dark fw-bold" onclick="openTruckManagementModal()" title="Mentőautók kezelése, szervizelése és új jármű felvétele">
+              <i class="bi bi-gear-fill"></i> Kezelés
+            </button>
+          </div>
+          <ul class="list-group list-group-flush small" id="truckFleetList">
+            <!-- Dinamikus flotta lista -->
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Telefonos / Manuális Segélyhívás Rögzítése Modál -->
+  <div class="modal fade" id="manualOrderModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-warning text-dark">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-telephone-inbound-fill"></i> Telefonos Segélyhívás / Mentés Rögzítése
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="manualOrderForm">
+          <div class="modal-body p-4">
+            
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Hívó / Ügyfél neve *</label>
+                <input type="text" id="manualClientName" class="form-control" placeholder="Pl. Molnár Tamás" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Telefonszám (visszahíváshoz) *</label>
+                <input type="tel" id="manualClientPhone" class="form-control" placeholder="+36 30 111 2233" required>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Jármű kategória</label>
+                <select id="manualVehicleType" class="form-select">
+                  <option value="Személyautó">Személyautó</option>
+                  <option value="SUV / Terepjáró">SUV / Crossover</option>
+                  <option value="Furgon / Kisteherautó">Furgon / Kisteherautó (3.5t-ig)</option>
+                  <option value="Motorkerékpár">Motorkerékpár</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Forgalmi rendszám *</label>
+                <input type="text" id="manualVehiclePlate" class="form-control text-uppercase" placeholder="Pl. ABC-123 vagy AA-BB-123" required>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-2">
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Lerobbanás pontos helyszíne *</label>
+                <input type="text" id="manualPickup" class="form-control" placeholder="Pl. Budapest, Váci út 20. vagy M1 30. km" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Leadási célállomás (Szerviz / Lakcím) *</label>
+                <div class="input-group">
+                  <input type="text" id="manualDropoff" class="form-control" placeholder="Pl. 1112 Bp. Budaörsi út 112." required>
+                  <button type="button" class="btn btn-outline-primary" id="manualCalcDistanceBtn" title="Távolság automatikus számítása a címekből">
+                    <i class="bi bi-calculator"></i> Számítás
+                  </button>
+                </div>
+              </div>
+              <div class="col-12 mt-1">
+                <small class="text-muted" id="manualGeoStatusText">
+                  <i class="bi bi-info-circle"></i> A két cím beírása után kattintson a „Számítás” gombra a pontos közúti távolságért!
+                </small>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Hiba típusa / Mentési mód</label>
+                <select id="manualProblemType" class="form-select">
+                  <option value="FLATBED_TOW">Normál szállítás (Platós tréler)</option>
+                  <option value="WINCH_RESCUE">Csörlős mentés / Árokból mentés</option>
+                  <option value="CRANE_RESCUE">Darus mentés (Futóműkár / Kitört kerék)</option>
+                  <option value="ON_SITE_BATTERY">Helyszíni indítás / Bikázás</option>
+                  <option value="ON_SITE_TIRE">Helyszíni kerékcsere</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold">Távolság (km)</label>
+                <input type="number" id="manualKm" class="form-control" value="15" min="1" max="500">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold">Kalkulált ár (Ft)</label>
+                <input type="number" id="manualCost" class="form-control fw-bold text-success" value="28750">
+              </div>
+            </div>
+
+            <div class="p-3 bg-light rounded border mb-3">
+              <h6 class="fw-bold text-primary mb-2">
+                <i class="bi bi-person-check-fill"></i> Azonnali mentőegység kijelölése (Opcionális)
+              </h6>
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <label class="form-label small">Szabad sofőr</label>
+                  <select id="manualDriverSelect" class="form-select form-select-sm">
+                    <option value="">-- Kijelölés később --</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small">Szabad mentőautó</label>
+                  <select id="manualTruckSelect" class="form-select form-select-sm">
+                    <option value="">-- Kijelölés később --</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label">Részletes leírás / diszpécser megjegyzése</label>
+              <textarea id="manualNotes" class="form-control" rows="2" placeholder="Ügyfél elmondása szerint furcsa kattogó hang a futóműből..."></textarea>
+            </div>
+
+            <div class="p-2 bg-danger bg-opacity-10 rounded border border-danger border-opacity-25 mt-3">
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="manualUrgentSwitch">
+                <label class="form-check-label fw-bold text-danger" for="manualUrgentSwitch">
+                  <i class="bi bi-exclamation-triangle-fill"></i> Magas prioritás / Sürgős eset (Autópálya, forgalmi akadály)
+                </label>
+              </div>
+            </div>
+
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Mégse</button>
+            <button type="submit" class="btn btn-warning fw-bold px-4">
+              <i class="bi bi-save2-fill"></i> Mentés azonnali rögzítése
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kezelő / Hozzárendelő Modál -->
+  <div class="modal fade" id="assignModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title">
+            <i class="bi bi-gear-fill text-warning"></i> Mentési megbízás kezelése: <span id="modalRequestIdDisplay"></span>
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          
+          <div class="p-3 bg-light rounded border mb-4">
+            <div class="row g-2 small">
+              <div class="col-md-6">
+                <strong>Ügyfél:</strong> <span id="modalClientInfo">-</span>
+              </div>
+              <div class="col-md-6">
+                <strong>Helyszín:</strong> <span id="modalLocationInfo">-</span>
+              </div>
+              <div class="col-12">
+                <strong>Hiba leírása:</strong> <span id="modalProblemInfo">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sürgősségi prioritás kapcsoló a Kezelés fülön -->
+          <div class="p-3 bg-danger bg-opacity-10 rounded border border-danger border-opacity-25 mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <strong class="text-danger"><i class="bi bi-exclamation-octagon-fill"></i> Sürgősségi prioritás (Autópálya / Baleset)</strong>
+                <small class="text-muted d-block">Ha bekapcsolja, a megbízás azonnal előreugrik a diszpécseri várakozó listában.</small>
+              </div>
+              <div class="form-check form-switch mb-0 fs-5">
+                <input class="form-check-input" type="checkbox" id="modalUrgentSwitch">
+              </div>
+            </div>
+          </div>
+
+          <form id="assignModalForm">
+            <h6 class="fw-bold text-primary mb-3"><i class="bi bi-truck"></i> Mentőegység kijelölése</h6>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Autómentő Sofőr</label>
+                <select id="modalDriverSelect" class="form-select" required>
+                  <!-- Dinamikusan feltöltve -->
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Mentőjármű / Eszköz</label>
+                <select id="modalTruckSelect" class="form-select" required>
+                  <!-- Dinamikusan feltöltve -->
+                </select>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end mb-4">
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-lg"></i> Mentőegység rögzítése
+              </button>
+            </div>
+          </form>
+
+          <hr class="my-4">
+
+          <h6 class="fw-bold text-primary mb-3"><i class="bi bi-arrow-repeat"></i> Mentési Státusz Frissítése</h6>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Új státusz beállítása</label>
+              <select id="modalStatusSelect" class="form-select">
+                <option value="Pending">Új kérés (Függőben)</option>
+                <option value="Assigned">Kiosztva (Sofőr megerősítette)</option>
+                <option value="OnWay">Úton a helyszínre</option>
+                <option value="OnSite">Kiérkezett a helyszínre</option>
+                <option value="Towing">Szállítás folyamatban</option>
+                <option value="Completed">Sikeresen befejezve</option>
+                <option value="Cancelled">Lemondva / Meghiúsult</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Megjegyzés a státuszváltáshoz</label>
+              <input type="text" id="modalStatusNote" class="form-control" placeholder="Pl. Mentőautó elindult a bázisról">
+            </div>
+            <div class="col-12 d-flex justify-content-end">
+              <button type="button" class="btn btn-warning fw-bold" id="updateStatusBtn">
+                <i class="bi bi-arrow-clockwise"></i> Státusz frissítése
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sofőrök Kezelése & Új Sofőr Felvétele Modál -->
+  <div class="modal fade" id="driverManagementModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-person-gear"></i> Sofőrök Kezelése & Készenléti Állapotok
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          
+          <!-- Csak Admin jogosultsággal felvehető új sofőr -->
+          <div class="alert alert-info py-2 small mb-3 d-none" id="driverAdminOnlyNotice">
+            <i class="bi bi-shield-lock-fill text-primary"></i> <strong>Jogosultsági szint: Diszpécser</strong><br>
+            Új sofőr felvétele és törlése Rendszergazda (Admin) jogosultsághoz kötött. Diszpécserként a meglévő munkatársak készenléti állapotát módosíthatja.
+          </div>
+
+          <div class="card p-3 mb-4 bg-light border" id="addDriverCardArea">
+            <h6 class="fw-bold text-primary mb-3">
+              <i class="bi bi-person-plus-fill"></i> Új Autómentő Sofőr Felvétele (Admin)
+            </h6>
+            <form id="addDriverForm">
+              <div class="row g-2">
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Sofőr teljes neve *</label>
+                  <input type="text" id="newDriverName" class="form-control form-control-sm" placeholder="Pl. Varga Balázs" required>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small fw-bold">Telefonszám *</label>
+                  <input type="tel" id="newDriverPhone" class="form-control form-control-sm" placeholder="+36 30 555 1234" required>
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-bold">Jogosítvány</label>
+                  <select id="newDriverLicense" class="form-select form-select-sm">
+                    <option value="C+E">C+E</option>
+                    <option value="C">C</option>
+                    <option value="B+E">B+E</option>
+                    <option value="B">B</option>
+                  </select>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                  <button type="submit" class="btn btn-success btn-sm w-100 fw-bold">
+                    <i class="bi bi-plus-circle"></i> Sofőr rögzítése
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Meglévő sofőrök listája és állapotkezelése -->
+          <h6 class="fw-bold text-muted text-uppercase mb-3">
+            <i class="bi bi-card-checklist"></i> Meglévő Sofőrök és Állapotuk (Szabadság, Betegállomány)
+          </h6>
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle mb-0">
+              <thead class="table-light small text-uppercase">
+                <tr>
+                  <th>Név</th>
+                  <th>Telefonszám</th>
+                  <th>Jogosítvány</th>
+                  <th style="width: 190px;">Készenléti Állapot</th>
+                  <th class="text-center" style="width: 70px;">Törlés</th>
+                </tr>
+              </thead>
+              <tbody id="driverManagementTableBody">
+                <!-- Dinamikusan tölti fel a dispatcher.js -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Kész / Bezárás</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mentőjármű Flotta Kezelése & Új Autó Felvétele Modál -->
+  <div class="modal fade" id="truckManagementModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-truck text-warning"></i> Mentőjármű Flotta Kezelése & Bővítése
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          
+          <!-- Csak Admin jogosultsággal felvehető új jármű -->
+          <div class="alert alert-info py-2 small mb-3 d-none" id="truckAdminOnlyNotice">
+            <i class="bi bi-shield-lock-fill text-warning text-dark"></i> <strong>Jogosultsági szint: Diszpécser</strong><br>
+            Új mentőautó flottába regisztrálása és leselejtezése Rendszergazda (Admin) jogosultsághoz kötött. Diszpécserként a járművek elérhetőségi állapotát módosíthatja.
+          </div>
+
+          <div class="card p-3 mb-4 bg-light border" id="addTruckCardArea">
+            <h6 class="fw-bold text-primary mb-3">
+              <i class="bi bi-plus-circle-fill"></i> Új Mentőautó Hozzáadása a Flottához (Admin)
+            </h6>
+            <form id="addTruckForm">
+              <div class="row g-2">
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Modell / Típus *</label>
+                  <input type="text" id="newTruckModel" class="form-control form-control-sm" placeholder="Pl. Ford Transit Tréler" required>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small fw-bold">Forgalmi rendszám *</label>
+                  <input type="text" id="newTruckPlate" class="form-control form-control-sm text-uppercase" placeholder="Pl. AA-TR-404" required>
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-bold">Teherbírás (kg)</label>
+                  <input type="number" id="newTruckCapacity" class="form-control form-control-sm" value="3500" min="1000" max="15000" step="100">
+                </div>
+                <div class="col-md-3 d-flex align-items-center gap-3 pt-3">
+                  <div class="form-check form-check-inline mb-0">
+                    <input class="form-check-input" type="checkbox" id="newTruckWinch" checked>
+                    <label class="form-check-label small" for="newTruckWinch">Csörlő</label>
+                  </div>
+                  <div class="form-check form-check-inline mb-0">
+                    <input class="form-check-input" type="checkbox" id="newTruckCrane">
+                    <label class="form-check-label small" for="newTruckCrane">Daru</label>
+                  </div>
+                </div>
+                <div class="col-12 mt-3 text-end">
+                  <button type="submit" class="btn btn-warning btn-sm fw-bold px-4">
+                    <i class="bi bi-truck"></i> Jármű rögzítése a flottába
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Meglévő járművek listája és elérhetőségi állapotuk -->
+          <h6 class="fw-bold text-muted text-uppercase mb-3">
+            <i class="bi bi-card-checklist"></i> Jelenlegi Mentőflotta és Elérhetőségi Állapotuk
+          </h6>
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle mb-0">
+              <thead class="table-light small text-uppercase">
+                <tr>
+                  <th>Modell</th>
+                  <th>Rendszám</th>
+                  <th>Kapacitás</th>
+                  <th>Felszereltség</th>
+                  <th style="width: 190px;">Elérhetőségi Állapot</th>
+                  <th class="text-center admin-only-col" style="width: 70px;">Törlés</th>
+                </tr>
+              </thead>
+              <tbody id="truckManagementTableBody">
+                <!-- Dinamikusan tölti fel a dispatcher.js -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kész / Bezárás</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Munkalap & Számla Nyomtatási Modál -->
+  <div class="modal fade" id="workOrderModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white no-print">
+          <h5 class="modal-title"><i class="bi bi-file-earmark-text"></i> Mentési Munkalap & Számla-összesítő</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="printableWorkOrder">
+          
+          <!-- Hivatalos céges fejléc -->
+          <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+            <div>
+              <h3 class="fw-bold mb-0 text-primary">FLASH<span class="text-warning">RESCUE</span> Kft.</h3>
+              <small class="text-muted">0-24 Autómentő és Műszaki Mentési Szolgálat</small><br>
+              <small class="text-muted">Adószám: 12345678-2-42 | Tel: +36 70 675 1503 | E-mail: ugyelet@flashrescue.hu</small>
+            </div>
+            <div class="text-end">
+              <span class="badge bg-dark fs-6">MUNKALAP</span>
+              <div class="fw-bold text-danger mt-1 fs-5" id="woId">REC-XXXX</div>
+              <small class="text-muted" id="woDate">2026.04.15</small>
+            </div>
+          </div>
+
+          <!-- Ügyfél és Jármű adatok -->
+          <div class="row g-3 mb-4">
+            <div class="col-6">
+              <div class="p-3 bg-light rounded border h-100">
+                <h6 class="fw-bold text-uppercase text-muted border-bottom pb-1 mb-2">Megrendelő adatai</h6>
+                <div><strong>Név:</strong> <span id="woClientName">-</span></div>
+                <div><strong>Telefon:</strong> <span id="woClientPhone">-</span></div>
+                <div><strong>Jármű:</strong> <span id="woVehicle">-</span></div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 bg-light rounded border h-100">
+                <h6 class="fw-bold text-uppercase text-muted border-bottom pb-1 mb-2">Mentőegység adatai</h6>
+                <div><strong>Sofőr:</strong> <span id="woDriver">-</span></div>
+                <div><strong>Mentőautó:</strong> <span id="woTruck">-</span></div>
+                <div><strong>Hiba típusa:</strong> <span id="woProblem">-</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Helyszínek -->
+          <div class="p-3 bg-light rounded border mb-4">
+            <h6 class="fw-bold text-uppercase text-muted border-bottom pb-1 mb-2">Útvonal adatok</h6>
+            <div class="mb-1"><strong>Felvételi helyszín:</strong> <span id="woPickup">-</span></div>
+            <div><strong>Leadási helyszín (Cél):</strong> <span id="woDropoff">-</span></div>
+          </div>
+
+          <!-- Tételes elszámolás -->
+          <table class="table table-bordered mb-4">
+            <thead class="table-light">
+              <tr>
+                <th>Tétel megnevezése</th>
+                <th class="text-end">Nettó összeg</th>
+                <th class="text-end">ÁFA (27%)</th>
+                <th class="text-end">Bruttó fizetendő</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mentési alapdíj és szállítási km díj</td>
+                <td class="text-end" id="woNetTotal">- Ft</td>
+                <td class="text-end" id="woVatTotal">- Ft</td>
+                <td class="text-end fw-bold fs-6" id="woGrossTotal">- Ft</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Aláírások -->
+          <div class="row pt-4 mt-4 border-top">
+            <div class="col-6 text-center">
+              <div style="border-bottom: 1px dotted #000; height: 35px; width: 80%; margin: 0 auto;"></div>
+              <small class="text-muted mt-1 d-block">Mentést végző sofőr aláírása</small>
+            </div>
+            <div class="col-6 text-center">
+              <div style="border-bottom: 1px dotted #000; height: 35px; width: 80%; margin: 0 auto;"></div>
+              <small class="text-muted mt-1 d-block">Megrendelő / Átvevő aláírása</small>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer no-print">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bezárás</button>
+          <button type="button" class="btn btn-primary" onclick="printWorkOrder()">
+            <i class="bi bi-printer"></i> Nyomtatás / Mentés PDF-be
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Élő diszpécseri értesítés (Toast) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="dispatcherLiveToast" class="toast align-items-center text-bg-warning border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2 text-dark">
+          <i class="bi bi-bell-fill fs-4 text-danger"></i>
+          <div>
+            <strong class="d-block" id="dispatcherToastTitle">Új segélyhívás érkezett!</strong>
+            <small id="dispatcherToastMessage">Egy új mentési megbízás került a rendszerbe.</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lábléc -->
+  <footer class="py-3 mt-auto text-center text-muted small bg-white border-top">
+    FlashRescue Mentésirányítási Rendszer &copy; 2026 - Készítette: <strong>Bognár Dávid & Horváth Ádám</strong> (Szakmai Vizsga)
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dispatcher.js"></script>
+</body>
+</html>
