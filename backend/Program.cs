@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using RescueApi.Data;
 using RescueApi.Services;
 
@@ -12,7 +13,7 @@ builder.Services.AddDbContext<RescueDbContext>(options =>
 });
 
 // E-mail szolgáltatás regisztrációja (Google SMTP MailKit)
-builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddSingleton<IEmailService, EmailService>();
 
 // CORS engedélyezése a frontend számára
 builder.Services.AddCors(options =>
@@ -44,7 +45,41 @@ if (app.Environment.IsDevelopment())
 
 app.UseCors("AllowAll");
 
+// Frontend statikus fájlok kiszolgálása (közvetlenül a http://localhost:5000 alatt)
+var frontendPath = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "..", "frontend"));
+if (Directory.Exists(frontendPath))
+{
+    var fileProvider = new PhysicalFileProvider(frontendPath);
+    app.UseDefaultFiles(new DefaultFilesOptions
+    {
+        FileProvider = fileProvider,
+        RequestPath = ""
+    });
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = fileProvider,
+        RequestPath = ""
+    });
+}
+
 app.MapGet("/api/health", () => Results.Ok(new { status = "Healthy", time = DateTime.UtcNow }));
+
+// Közvetlen teszt végpont az e-mail küldéshez diagnosztikai célból
+app.MapGet("/api/test-email", async (IEmailService emailService, string? to) =>
+{
+    var target = string.IsNullOrWhiteSpace(to) ? "davmc.hu@gmail.com" : to;
+    var success = await emailService.SendRescueConfirmationAsync(
+        target,
+        "Teszt Felhasználó",
+        "REC-TESZT",
+        "AAA-123",
+        "Zalaegerszeg, Teszt utca 1.",
+        35000
+    );
+    return success
+        ? Results.Ok(new { success = true, message = $"E-mail sikeresen elküldve ide: {target}" })
+        : Results.BadRequest(new { success = false, message = $"E-mail küldési hiba a célcímre: {target}" });
+});
 
 app.MapControllers();
 

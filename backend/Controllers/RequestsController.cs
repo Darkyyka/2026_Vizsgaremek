@@ -107,9 +107,12 @@ public class RequestsController : ControllerBase
 
         var prev = request.Status;
         request.Status = dto.Status;
-        if (dto.Status == "Completed" && request.CompletedAt == null)
+        if (dto.Status == "Completed" || dto.Status == "Cancelled")
         {
-            request.CompletedAt = DateTime.UtcNow;
+            if (dto.Status == "Completed" && request.CompletedAt == null)
+            {
+                request.CompletedAt = DateTime.UtcNow;
+            }
 
             // Ha volt kijelölt sofőr, tegyük újra szabaddá
             if (request.AssignedDriverId.HasValue)
@@ -118,6 +121,16 @@ public class RequestsController : ControllerBase
                 if (driver != null)
                 {
                     driver.Status = "Szabad";
+                }
+            }
+
+            // Ha volt kijelölt jármű, tegyük újra aktívvá
+            if (request.AssignedTruckId.HasValue)
+            {
+                var truck = await _context.TowTrucks.FindAsync(request.AssignedTruckId.Value);
+                if (truck != null)
+                {
+                    truck.ReadinessStatus = "Aktív";
                 }
             }
         }
@@ -153,6 +166,15 @@ public class RequestsController : ControllerBase
         request.AssignedTruckId = dto.TruckId;
         request.Status = "Assigned";
         driver.Status = "Mentésen";
+
+        if (dto.TruckId.HasValue)
+        {
+            var truck = await _context.TowTrucks.FindAsync(dto.TruckId.Value);
+            if (truck != null)
+            {
+                truck.ReadinessStatus = "Mentésen";
+            }
+        }
 
         _context.RequestStatusLogs.Add(new RequestStatusLog
         {

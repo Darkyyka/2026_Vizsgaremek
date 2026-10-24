@@ -40,11 +40,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  // 3 másodpercenkénti automatikus csendes frissítés
+  // 4 másodpercenkénti automatikus csendes frissítés (csak ha nincs nyitott modál)
   setInterval(async () => {
+    if (document.querySelector('.modal.show')) return;
     await loadInitialData();
     renderDashboard();
-  }, 3000);
+  }, 4000);
 });
 
 function setupUserHeader() {
