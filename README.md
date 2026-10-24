@@ -1,5 +1,5 @@
 # 2026_Vizsgaremek – Projektterv és Rendszerkoncepció
-**Készítő:** Horváth Ádám  
+**Készítők:** Bognár Dávid, Horváth Ádám  
 **Projekt címe:** Autómentő és Mentésirányítási Rendszer (*Rescue Logistics & Towing Service*)  
 **Szakterület:** Szoftverfejlesztő és -tesztelő technikus (2026)  
 ---
