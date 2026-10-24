@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Élő Mentéskövetés - FlashRescue 0-24</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Egyedi stílusok -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigációs sáv -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3 sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-truck text-warning fs-3"></i>
+        <span>FLASH<span class="text-warning">RESCUE</span></span>
+        <span class="brand-badge">0-24 Mentés</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> Kezdőlap</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#rescue-wizard"><i class="bi bi-plus-circle"></i> Mentéskérés</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="tracking.html"><i class="bi bi-geo-alt"></i> Nyomkövetés</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-outline-warning btn-sm px-3" href="dispatcher.html">
+              <i class="bi bi-shield-lock"></i> Diszpécser Pult
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Keresősáv -->
+  <div class="bg-primary text-white py-4 border-bottom">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-3 mb-lg-0">
+          <h3 class="fw-bold mb-1"><i class="bi bi-broadcast text-warning"></i> Élő Mentéskövető</h3>
+          <p class="mb-0 text-white-50">Tekintse meg a mentőegység aktuális státuszát és a becsült adatokat.</p>
+        </div>
+        <div class="col-lg-6">
+          <form id="trackingSearchForm" class="d-flex gap-2">
+            <input type="text" id="rescueCodeInput" class="form-control form-control-lg" placeholder="Írja be a mentési kódot (pl. REC-8241)" required>
+            <button type="submit" class="btn btn-warning btn-lg px-4 fw-bold">
+              <i class="bi bi-search"></i> Lekérés
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container my-5">
+    
+    <!-- Üres állapot: nincs még beírva kód -->
+    <div id="emptyState" class="text-center py-5 d-none">
+      <i class="bi bi-qr-code-scan display-1 text-muted opacity-50 mb-3 d-block"></i>
+      <h4 class="fw-bold text-muted">Kérjük, adja meg a mentési azonosítóját</h4>
+      <p class="text-muted">A kódot a mentés leadása után kapta meg (pl. <strong>REC-8241</strong> vagy <strong>REC-9104</strong>).</p>
+      <a href="index.html#rescue-wizard" class="btn btn-outline-primary mt-2">
+        <i class="bi bi-plus-circle"></i> Új mentés leadása
+      </a>
+    </div>
+
+    <!-- Nem található kód állapot -->
+    <div id="notFoundState" class="text-center py-5 d-none">
+      <div class="alert alert-warning d-inline-block px-5 py-4 rounded-4 shadow-sm">
+        <i class="bi bi-exclamation-circle-fill fs-1 text-warning mb-2 d-block"></i>
+        <h4 class="fw-bold">A keresett kód nem található: <span id="searchedCodeDisplay"></span></h4>
+        <p class="mb-3">Kérjük ellenőrizze a formátumot, vagy vegye fel a kapcsolatot a diszpécserrel telefonon: <strong>+36 70 675 1503</strong></p>
+        <a href="tracking.html" class="btn btn-primary">Új keresés</a>
+      </div>
+    </div>
+
+    <!-- Betöltött mentés részletei -->
+    <div id="trackingContent" class="d-none">
+      <div class="row g-4">
+        
+        <!-- Bal oszlop: Fő adatok és Idővonal -->
+        <div class="col-lg-7">
+          <div class="custom-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <span class="text-muted small text-uppercase fw-bold">Mentés azonosító</span>
+                <div class="d-flex align-items-center gap-2">
+                  <h3 class="fw-bold text-primary mb-0" id="displayCode">REC-XXXX</h3>
+                  <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2 py-1 small d-inline-flex align-items-center gap-1">
+                    <span class="spinner-grow spinner-grow-sm text-success" style="width: 0.5rem; height: 0.5rem;"></span> Élő kapcsolat
+                  </span>
+                  <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="playNotificationSound('chime')" title="Hangjelzés tesztelése">
+                    <i class="bi bi-volume-up-fill"></i>
+                  </button>
+                </div>
+              </div>
+              <div id="displayStatusBadge">
+                <!-- Dinamikus státusz jelvény -->
+              </div>
+            </div>
+
+            <hr class="my-3">
+
+            <div class="row g-3 small">
+              <div class="col-sm-6">
+                <span class="text-muted d-block">Gépjármű:</span>
+                <strong id="displayVehicle">-</strong>
+              </div>
+              <div class="col-sm-6">
+                <span class="text-muted d-block">Hiba leírása:</span>
+                <strong id="displayProblem">-</strong>
+              </div>
+              <div class="col-sm-6">
+                <span class="text-muted d-block">Bejelentés ideje:</span>
+                <span id="displayCreatedAt">-</span>
+              </div>
+              <div class="col-sm-6">
+                <span class="text-muted d-block">Kalkulált díj:</span>
+                <strong class="text-success fs-6" id="displayCost">- Ft</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kijelölt sofőr kártya -->
+          <div class="custom-card p-4 mb-4">
+            <h5 class="fw-bold mb-3"><i class="bi bi-person-badge text-primary"></i> Kijelölt Mentőegység</h5>
+            <div id="driverCardContainer">
+              <!-- Dinamikusan renderelt sofőr adatok -->
+            </div>
+          </div>
+
+          <!-- Ügyféli Értékelés Kártya (csak befejezett mentésnél jelenik meg) -->
+          <div class="custom-card p-4 mb-4 d-none" id="reviewCardContainer">
+            <h5 class="fw-bold mb-2"><i class="bi bi-star-fill text-warning"></i> Értékelje a mentést!</h5>
+            <p class="text-muted small">A mentés sikeresen befejeződött. Kérjük, értékelje a sofőrünk és a szolgálatunk munkáját!</p>
+            
+            <div id="reviewFormArea">
+              <div class="mb-3">
+                <label class="form-label fw-bold">Értékelés (1-5 csillag):</label>
+                <div class="d-flex gap-2 fs-3 text-warning cursor-pointer" id="starRatingGroup">
+                  <i class="bi bi-star-fill star-item" data-val="1"></i>
+                  <i class="bi bi-star-fill star-item" data-val="2"></i>
+                  <i class="bi bi-star-fill star-item" data-val="3"></i>
+                  <i class="bi bi-star-fill star-item" data-val="4"></i>
+                  <i class="bi bi-star-fill star-item" data-val="5"></i>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Szöveges vélemény (opcionális):</label>
+                <textarea id="reviewCommentInput" class="form-control" rows="2" placeholder="Gyors kiérkezés, szakszerű rögzítés, köszönöm a segítséget!"></textarea>
+              </div>
+              <button type="button" class="btn btn-warning fw-bold px-4" id="submitReviewBtn">
+                <i class="bi bi-send-check"></i> Értékelés elküldése
+              </button>
+            </div>
+
+            <div id="reviewDoneArea" class="alert alert-success d-none mb-0">
+              <i class="bi bi-check-circle-fill"></i> Köszönjük a visszajelzését!
+              <div id="submittedReviewDisplay" class="mt-2 fw-bold text-dark"></div>
+            </div>
+          </div>
+
+          <!-- Idővonal (Stepper) -->
+          <div class="custom-card p-4">
+            <h5 class="fw-bold mb-4"><i class="bi bi-clock-history text-primary"></i> Mentési Folyamat & Állapotok</h5>
+            <div class="timeline" id="timelineContainer">
+              <!-- Dinamikus állapot pontok -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Jobb oszlop: Térkép és Helyszínek -->
+        <div class="col-lg-5">
+          <div class="custom-card p-4 mb-4">
+            <h5 class="fw-bold mb-3"><i class="bi bi-geo-alt-fill text-danger"></i> Lerobbanás Helyszíne</h5>
+            
+            <!-- Sofőr Élő Lokátor & ETA Értesítő Sáv -->
+            <div id="driverEtaBanner" class="d-none mb-3"></div>
+
+            <div id="tracking-map" class="mb-3"></div>
+            
+            <div class="p-3 bg-light rounded border">
+              <div class="mb-2">
+                <small class="text-muted text-uppercase fw-bold d-block">Felvételi pont:</small>
+                <div class="fw-bold text-dark" id="displayPickup">-</div>
+              </div>
+              <div>
+                <small class="text-muted text-uppercase fw-bold d-block">Célállomás (Leadás):</small>
+                <div class="fw-bold text-dark" id="displayDropoff">-</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Segítségkérés doboz -->
+          <div class="custom-card p-4 bg-light text-center border-warning">
+            <i class="bi bi-headset fs-1 text-warning mb-2 d-block"></i>
+            <h5 class="fw-bold">Kérdése van a mentéssel kapcsolatban?</h5>
+            <p class="text-muted small">Diszpécserünk közvetlenül elérhető és tájékoztatja a mentőautó pontos helyzetéről.</p>
+            <a href="tel:+36706751503" class="btn btn-outline-dark fw-bold w-100">
+              <i class="bi bi-telephone-fill"></i> +36 70 675 1503
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Élő értesítés felugró (Toast) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="liveUpdateToast" class="toast align-items-center text-bg-primary border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-bell-fill fs-5 text-warning"></i>
+          <div>
+            <strong class="d-block" id="toastTitle">Állapotváltozás történt!</strong>
+            <small id="toastMessage">A diszpécser frissítette a mentés adatait.</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lábléc -->
+  <footer>
+    <div class="container text-center small text-muted">
+      &copy; 2026 FlashRescue Autómentő Rendszer. Készítette: <strong>Bognár Dávid & Horváth Ádám</strong>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>
