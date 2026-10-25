@@ -484,7 +484,7 @@ function renderTable() {
         </td>
         <td>
           <div>${req.vehicleType}</div>
-          <span class="badge bg-light text-dark border">${req.vehiclePlate}</span>
+          <span class="badge vehicle-plate-badge">${req.vehiclePlate}</span>
         </td>
         <td class="small" style="max-width: 220px;">
           <div class="text-truncate" title="${req.pickupAddress}"><i class="bi bi-geo-alt text-danger"></i> ${req.pickupAddress}</div>

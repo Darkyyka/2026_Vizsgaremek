@@ -520,3 +520,47 @@ footer hr {
 [data-bs-theme="dark"] .border-bottom {
   border-color: #243552 !important;
 }
+
+/* Rendszám kitűző stílusok világos és sötét módban */
+.vehicle-plate-badge {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: 0.8rem;
+  padding: 3px 7px;
+}
+
+[data-bs-theme="dark"] .vehicle-plate-badge {
+  background-color: #1a2a44 !important;
+  color: #38bdf8 !important;
+  border-color: #384f73 !important;
+}
+
+/* Sárga outline gomb szövegszíne Dark Mode-ban */
+[data-bs-theme="dark"] .btn-outline-warning {
+  color: #f59e0b !important;
+  border-color: #f59e0b !important;
+}
+
+[data-bs-theme="dark"] .btn-outline-warning:hover {
+  background-color: #f59e0b !important;
+  color: #0b1320 !important;
+}
+
+[data-bs-theme="dark"] .btn-outline-warning.text-dark {
+  color: #f59e0b !important;
+}
+
+/* Általános sötét mód kontraszt javítás */
+[data-bs-theme="dark"] .text-dark {
+  color: #f1f5f9 !important;
+}
+
+[data-bs-theme="dark"] .badge.bg-dark {
+  background-color: #0b1320 !important;
+  color: #38bdf8 !important;
+  border: 1px solid #243552;
+}
