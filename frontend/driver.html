@@ -2,262 +2,492 @@
 <html lang="hu" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>FlashRescue Sofőr - Mobil Mentésirányítás</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>FlashRescue Sofőr - Mentésirányítás</title>
   
   <!-- PWA Manifest & Favicon -->
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-  <meta name="theme-color" content="#0b1929">
+  <meta name="theme-color" content="#070c14">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="MentőSofőr">
 
-  <!-- Bootstrap 5 CSS -->
+  <!-- Bootstrap 5 CSS & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  <!-- Egyedi stílusok -->
-  <link rel="stylesheet" href="css/style.css">
 
   <style>
+    :root {
+      --app-bg: #070c14;
+      --card-bg: #0d1522;
+      --card-border: #1a283e;
+      --accent-gold: #f59e0b;
+      --accent-blue: #3b82f6;
+      --accent-green: #10b981;
+      --accent-cyan: #06b6d4;
+      --accent-red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      background-color: #080f1a !important;
+      background-color: var(--app-bg) !important;
       color: #f1f5f9;
-      padding-bottom: 80px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
       user-select: none;
       -webkit-user-select: none;
+      display: flex;
+      flex-direction: column;
     }
-    .driver-header {
-      background: linear-gradient(180deg, #0f1f33 0%, #091322 100%);
-      border-bottom: 2px solid #f59e0b;
+
+    /* Felső státuszfejléc */
+    .app-header {
+      background: rgba(13, 21, 34, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--card-border);
       position: sticky;
       top: 0;
-      z-index: 1020;
+      z-index: 1000;
+      padding: 12px 16px;
     }
-    .status-btn-huge {
-      min-height: 75px;
-      font-size: 1.25rem;
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulseGps 2s infinite;
+    }
+    @keyframes pulseGps {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Kártya stílusok */
+    .driver-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      position: relative;
+    }
+
+    .driver-card.is-urgent {
+      border: 1px solid rgba(239, 68, 68, 0.7) !important;
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, rgba(13, 21, 34, 1) 40%);
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.25) !important;
+    }
+
+    /* Rendszám badge */
+    .plate-tag {
+      background: #162438;
+      border: 1px solid #294165;
+      color: #38bdf8;
+      font-family: 'Consolas', 'Courier New', monospace;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    /* Hívás és Navigáció gombok */
+    .quick-btn {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      transition: all 0.2s ease;
-    }
-    .status-btn-huge:active {
-      transform: scale(0.98);
-    }
-    .order-card {
-      background: #111e30;
-      border: 1px solid #233754;
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-      overflow: hidden;
-    }
-    .order-card.urgent {
-      border: 2px solid #ef4444 !important;
-      box-shadow: 0 0 25px rgba(239, 68, 68, 0.45) !important;
-      animation: pulseBorder 2s infinite;
-    }
-    @keyframes pulseBorder {
-      0% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.3); }
-      50% { box-shadow: 0 0 30px rgba(239, 68, 68, 0.7); }
-      100% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.3); }
-    }
-    .gps-pill {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 20px;
-    }
-    .alert-banner-custom {
-      position: fixed;
-      top: 70px;
-      left: 15px;
-      right: 15px;
-      z-index: 2000;
+      gap: 8px;
+      padding: 13px 16px;
       border-radius: 14px;
-      animation: slideDown 0.3s ease;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      border: none;
     }
-    @keyframes slideDown {
-      from { transform: translateY(-50px); opacity: 0; }
+    .quick-btn:active {
+      transform: scale(0.97);
+    }
+    .quick-btn-call {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+    }
+    .quick-btn-nav {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+    }
+
+    /* Útvonal idővonal */
+    .route-timeline {
+      position: relative;
+      padding-left: 28px;
+      margin: 18px 0;
+    }
+    .route-timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 12px;
+      width: 2px;
+      background: #243854;
+    }
+    .route-point {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .route-point:last-child {
+      margin-bottom: 0;
+    }
+    .route-point::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 3px solid var(--card-bg);
+    }
+    .route-point.pickup::before {
+      background: #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    }
+    .route-point.dropoff::before {
+      background: #10b981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+
+    /* =====================================================================
+       REDESIGNED SOFŐRI AKCIÓGOMB (Fő állapotléptető gomb)
+       ===================================================================== */
+    .driver-main-btn {
+      width: 100%;
+      border-radius: 20px;
+      padding: 20px 24px;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      margin-top: 24px;
+    }
+    .driver-main-btn:active {
+      transform: scale(0.97);
+    }
+    .btn-text-group {
+      text-align: left;
+    }
+    .btn-step-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      opacity: 0.85;
+      font-weight: 700;
+      margin-bottom: 2px;
+      display: block;
+    }
+    .btn-main-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      display: block;
+      line-height: 1.2;
+    }
+    .btn-sub-hint {
+      font-size: 0.75rem;
+      opacity: 0.75;
+      margin-top: 4px;
+      display: block;
+    }
+    .btn-icon-circle {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    /* 1. Lépés: Indulás (Kék) */
+    .btn-state-onway {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.45);
+    }
+
+    /* 2. Lépés: Kiérkezés (Arany/Borostyán) */
+    .btn-state-onsite {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.45);
+      color: #0b1320 !important;
+    }
+    .btn-state-onsite .btn-icon-circle {
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    /* 3. Lépés: Szállítás (Ciánkék) */
+    .btn-state-towing {
+      background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.45);
+      color: #0b1320 !important;
+    }
+    .btn-state-towing .btn-icon-circle {
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    /* 4. Lépés: Befejezés (Smaragdzöld) */
+    .btn-state-completed {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.45);
+    }
+
+    /* Riasztási értesítő banner */
+    .driver-alert-banner {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 9999;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+      animation: bannerSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes bannerSlide {
+      from { transform: translateY(-40px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Készenléti radar animáció */
+    .radar-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+    }
+    .radar-circle::after {
+      content: '';
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 1px dashed rgba(16, 185, 129, 0.2);
+      animation: radarRotate 8s linear infinite;
+    }
+    @keyframes radarRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
   </style>
 </head>
 <body>
 
-  <!-- Értesítési sáv (Új mentés, Befejezés, Visszavonás) -->
-  <div id="driverNotificationBanner" class="alert-banner-custom d-none shadow-lg"></div>
+  <!-- Felugró Értesítő Riasztás Banner (Új megbízás / Törlés / Befejezés) -->
+  <div id="driverNotificationBanner" class="driver-alert-banner d-none"></div>
 
-  <!-- Felső navigáció / Sofőr adatok -->
-  <header class="driver-header py-2 px-3">
+  <!-- Felső Státuszfejléc -->
+  <header class="app-header">
     <div class="d-flex justify-content-between align-items-center">
       <div class="d-flex align-items-center gap-2">
-        <img src="img/favicon.svg" alt="FlashRescue" width="30" height="30">
+        <img src="img/favicon.svg" alt="FlashRescue" width="32" height="32">
         <div>
-          <div class="fw-bold fs-6 text-white" id="driverDisplayName">Kovács Péter</div>
-          <div class="d-flex align-items-center gap-2">
-            <span class="badge bg-warning text-dark fw-bold" id="driverTruckBadge">RES-001 Platós</span>
-            <span class="badge bg-success gps-pill" id="driverGpsBadge"><i class="bi bi-geo-alt-fill"></i> GPS Élő</span>
+          <div class="fw-bold" style="font-size: 0.95rem; line-height: 1.1;" id="driverDisplayName">Kovács Péter</div>
+          <div class="d-flex align-items-center gap-2 mt-1">
+            <span class="badge" style="background: #162438; color: #f59e0b; font-size: 0.7rem;" id="driverTruckBadge">RES-001 Platós</span>
+            <span class="d-flex align-items-center gap-1 text-success" style="font-size: 0.7rem; font-weight: 700;">
+              <span class="pulse-dot"></span> GPS Aktív
+            </span>
           </div>
         </div>
       </div>
       <div class="d-flex align-items-center gap-2">
-        <button type="button" class="btn btn-outline-warning btn-sm" onclick="playTestSiren()" title="Riasztás tesztelése">
+        <button type="button" class="btn btn-outline-warning btn-sm" onclick="playTestSiren()" title="Sziréna tesztelése" style="border-radius: 10px; padding: 6px 10px;">
           <i class="bi bi-volume-up-fill"></i>
         </button>
-        <button type="button" class="btn btn-outline-danger btn-sm" onclick="driverLogout()" title="Kijelentkezés">
+        <button type="button" class="btn btn-outline-danger btn-sm" onclick="driverLogout()" title="Kijelentkezés" style="border-radius: 10px; padding: 6px 10px;">
           <i class="bi bi-box-arrow-right"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Fő mobiltartalom -->
-  <main class="container py-3 px-3" style="max-width: 520px;">
+  <!-- Fő Alkalmazás Tartalom (Csak a sofőri feladatokra fókuszálva) -->
+  <main class="container py-3 px-3 flex-grow-1" style="max-width: 460px;">
 
-    <!-- Sofőr készenléti állapota ha NINCS aktív mentés -->
-    <div id="idleStateContainer" class="text-center py-5">
-      <div class="p-4 rounded-4 order-card mb-4">
-        <div class="display-1 text-success mb-3">
-          <i class="bi bi-shield-check"></i>
+    <!-- 1. ÁLLAPOT: KÉSZENLÉT (Nincs megbízás) -->
+    <div id="idleStateContainer" class="py-4 text-center">
+      <div class="driver-card">
+        <div class="radar-circle">
+          <i class="bi bi-shield-check text-success" style="font-size: 2.5rem;"></i>
         </div>
-        <h4 class="fw-bold text-white mb-2">Készenlétben vagy</h4>
-        <p class="text-muted small mb-3">
-          A diszpécserközpont látja az élő GPS pozíciódat. Amint új mentési feladatot kapsz, a telefonod azonnal hangjelzéssel riaszt!
+        <h4 class="fw-bold mb-1">Készenlétben vagy</h4>
+        <p class="text-muted small mb-4" style="line-height: 1.5;">
+          A diszpécserközpont látja az élő pozíciódat. Amint mentési feladatot kapsz, a telefonod azonnal hangjelzéssel riaszt!
         </p>
-        <div class="p-3 bg-dark bg-opacity-50 rounded-3 border border-secondary border-opacity-25 text-start small mb-3">
-          <div class="d-flex justify-content-between mb-1">
+        
+        <div class="p-3 rounded-3 text-start small mb-3" style="background: #09101a; border: 1px solid #162438;">
+          <div class="d-flex justify-content-between mb-2">
             <span class="text-muted">Készenléti állapot:</span>
-            <span class="text-success fw-bold">🟢 Szabad / Mentésre kész</span>
+            <span class="text-success fw-bold">🟢 Szabad</span>
           </div>
-          <div class="d-flex justify-content-between mb-1">
-            <span class="text-muted">Legutóbbi GPS koordináta:</span>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Élő GPS koordináta:</span>
             <span class="font-monospace text-info" id="gpsCoordsText">46.8417, 16.8416</span>
           </div>
           <div class="d-flex justify-content-between">
-            <span class="text-muted">Szinkronizáció a diszpécserrel:</span>
-            <span class="text-warning fw-bold"><i class="bi bi-arrow-repeat spin"></i> Valós idejű (3 mp)</span>
+            <span class="text-muted">Diszpécser kapcsolat:</span>
+            <span class="text-warning fw-bold"><i class="bi bi-check-circle-fill"></i> Online</span>
           </div>
         </div>
-        <button class="btn btn-outline-primary btn-sm w-100" onclick="simulateGpsMove()">
-          <i class="bi bi-compass"></i> Szimulált GPS mozgás (Bemutatóhoz)
+
+        <button class="btn btn-sm btn-outline-secondary w-100 py-2" onclick="simulateGpsMove()" style="border-radius: 12px; font-size: 0.8rem;">
+          <i class="bi bi-compass me-1"></i> GPS mozgás szimulálása (Bemutatóhoz)
         </button>
       </div>
     </div>
 
-    <!-- Aktív mentési megbízás kártyája (Ha a diszpécser kijelölte a sofőrt) -->
+    <!-- 2. ÁLLAPOT: AKTÍV MENTÉS (A diszpécser kijelölte a sofőrt) -->
     <div id="activeOrderContainer" class="d-none">
       
-      <div class="order-card p-3 mb-3" id="activeOrderCard">
+      <div class="driver-card" id="activeOrderCard">
         <!-- Megbízás fejléce -->
-        <div class="d-flex justify-content-between align-items-start border-bottom border-secondary border-opacity-25 pb-2 mb-3">
-          <div>
-            <span class="badge bg-primary text-uppercase fw-bold" id="orderIdBadge">REC-XXXX</span>
-            <span class="badge bg-danger ms-1 d-none" id="orderUrgentBadge"><i class="bi bi-exclamation-octagon-fill"></i> SÜRGŐS</span>
-            <h5 class="fw-bold text-white mt-1 mb-0" id="orderProblemTitle">Normál mentés (Platós)</h5>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="plate-tag" id="orderIdBadge">REC-XXXX</span>
+            <span class="badge bg-danger d-none" id="orderUrgentBadge" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+              <i class="bi bi-exclamation-octagon-fill me-1"></i> SÜRGŐS
+            </span>
           </div>
-          <div class="text-end">
-            <span class="badge bg-warning text-dark fw-bold px-2 py-1" id="orderStatusBadge">Kiosztva</span>
-            <div class="small text-muted mt-1" id="orderCreatedTime">00:00</div>
-          </div>
+          <span class="badge px-3 py-2" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 10px; font-weight: 800;" id="orderStatusBadge">
+            Kiosztva
+          </span>
         </div>
 
-        <!-- Ügyfél adatai és egykattintásos hívás -->
-        <div class="bg-dark bg-opacity-50 p-3 rounded-3 border border-secondary border-opacity-25 mb-3">
-          <div class="d-flex justify-content-between align-items-center mb-2">
+        <!-- Ügyfél kártya -->
+        <div class="p-3 rounded-3 mb-3" style="background: #09101a; border: 1px solid #1a2a44;">
+          <div class="small text-muted text-uppercase fw-bold mb-1" style="font-size: 0.7rem; letter-spacing: 1px;">Bajbajutott autós:</div>
+          <div class="d-flex justify-content-between align-items-center">
             <div>
-              <div class="small text-muted text-uppercase fw-bold">Bajbajutott autós:</div>
-              <h6 class="fw-bold text-white mb-0" id="orderClientName">Kovács Péter</h6>
-              <div class="small text-warning" id="orderVehiclePlate">ABC-123 &bull; Személyautó</div>
+              <h5 class="fw-bold mb-0 text-white" id="orderClientName">Kovács Péter</h5>
+              <div class="small text-muted mt-1" id="orderVehiclePlate">ABC-123 &bull; Személyautó</div>
             </div>
-            <a href="tel:+36706751503" id="orderCallBtn" class="btn btn-success fw-bold px-3 py-2">
-              <i class="bi bi-telephone-fill me-1"></i> Hívás
+            <a href="tel:+36706751503" id="orderCallBtn" class="quick-btn quick-btn-call" style="flex: 0 0 auto; padding: 10px 18px;">
+              <i class="bi bi-telephone-fill"></i> Hívás
             </a>
           </div>
-          <div class="small text-muted border-top border-secondary border-opacity-25 pt-2" id="orderProblemDesc">
-            „Motor leállt az M7-esen, nem indul.”
+          <div class="small text-muted border-top border-secondary border-opacity-25 pt-2 mt-2" id="orderProblemDesc">
+            „Motor leállt az úton.”
           </div>
         </div>
 
-        <!-- Címek és GPS navigáció gomb -->
-        <div class="mb-3">
-          <div class="d-flex gap-2 align-items-start mb-2">
-            <i class="bi bi-geo-alt-fill text-danger fs-5 mt-1"></i>
-            <div>
-              <div class="small text-muted text-uppercase fw-bold">Felvétel helye (Bajbajutott):</div>
-              <div class="fw-bold text-white" id="orderPickupAddress">M7 autópálya 172. km</div>
-            </div>
+        <!-- Útvonal Idővonal -->
+        <div class="route-timeline">
+          <div class="route-point pickup">
+            <div class="small text-muted text-uppercase fw-bold" style="font-size: 0.7rem;">Felvétel (Bajbajutott helyszíne):</div>
+            <div class="fw-bold text-white fs-6" id="orderPickupAddress">M7 autópálya 172. km</div>
           </div>
-          <div class="d-flex gap-2 align-items-start mb-3">
-            <i class="bi bi-flag-fill text-success fs-5 mt-1"></i>
-            <div>
-              <div class="small text-muted text-uppercase fw-bold">Leadási célpont (Műhely/Bázis):</div>
-              <div class="fw-bold text-white" id="orderDropoffAddress">8900 Zalaegerszeg, Zrínyi u. 12.</div>
-            </div>
+          <div class="route-point dropoff">
+            <div class="small text-muted text-uppercase fw-bold" style="font-size: 0.7rem;">Leadás (Célpont):</div>
+            <div class="fw-bold text-white fs-6" id="orderDropoffAddress">8900 Zalaegerszeg, Zrínyi u. 12.</div>
           </div>
-          <a href="#" id="orderNavBtn" target="_blank" class="btn btn-outline-info w-100 fw-bold">
-            <i class="bi bi-map-fill me-1"></i> Google Térkép Navigáció Indítása
-          </a>
         </div>
 
-        <!-- Díj és távolság összesítő -->
-        <div class="d-flex justify-content-between align-items-center bg-dark bg-opacity-75 p-2 rounded-2 text-muted small">
+        <!-- Google Maps Navigáció Gomb -->
+        <a href="#" id="orderNavBtn" target="_blank" class="quick-btn quick-btn-nav w-100 py-3 mb-3">
+          <i class="bi bi-cursor-fill fs-5"></i>
+          <span>Google Térkép Navigáció</span>
+        </a>
+
+        <!-- Távolság és Díj Info -->
+        <div class="d-flex justify-content-between text-muted small pt-2 border-top border-secondary border-opacity-25">
           <span>Távolság: <strong class="text-white" id="orderKmText">48 km</strong></span>
-          <span>Becsült díj: <strong class="text-warning fs-6" id="orderCostText">43 600 Ft</strong></span>
+          <span>Díj: <strong class="text-warning" id="orderCostText">43 600 Ft</strong></span>
         </div>
       </div>
 
-      <!-- NAGY SOFŐRI ÁLLAPOTLÉPTETŐ GOMBOK (Egyértelmű, egygombos vezérlés) -->
-      <div id="driverActionArea" class="mb-4">
-        <!-- 1. Lépés: Elindultam -->
-        <button id="btnActionOnWay" class="btn btn-primary w-100 status-btn-huge mb-3 d-none" onclick="updateOrderStatus('OnWay', 'A sofőr elindult a helyszínre')">
-          <i class="bi bi-truck fs-2"></i>
-          <span>1. ELINDULTAM A HELYSZÍNRE</span>
+      <!-- ÚJRADIZÁJNOLT, NAGY SOFŐRI AKCIÓGOMBOK -->
+      <div id="driverActionArea">
+        <!-- 1. Lépés: Indulás -->
+        <button id="btnActionOnWay" class="driver-main-btn btn-state-onway d-none" onclick="updateOrderStatus('OnWay', 'A sofőr elindult a helyszínre')">
+          <div class="btn-text-group">
+            <span class="btn-step-label">1. Lépés mentéshez</span>
+            <span class="btn-main-title">ELINDULTAM A HELYSZÍNRE</span>
+            <span class="btn-sub-hint">Koppints az indulás rögzítéséhez &rarr;</span>
+          </div>
+          <div class="btn-icon-circle">
+            <i class="bi bi-truck"></i>
+          </div>
         </button>
 
-        <!-- 2. Lépés: Helyszínre érkeztem -->
-        <button id="btnActionOnSite" class="btn btn-warning w-100 status-btn-huge mb-3 d-none text-dark" onclick="updateOrderStatus('OnSite', 'A mentőautó kiérkezett a bajbajutotthoz')">
-          <i class="bi bi-geo-alt-fill fs-2"></i>
-          <span>2. MEGÉRKEZTEM A HELYSZÍNRE</span>
+        <!-- 2. Lépés: Kiérkezés -->
+        <button id="btnActionOnSite" class="driver-main-btn btn-state-onsite d-none" onclick="updateOrderStatus('OnSite', 'A mentőautó kiérkezett a bajbajutotthoz')">
+          <div class="btn-text-group">
+            <span class="btn-step-label">2. Lépés helyszínen</span>
+            <span class="btn-main-title">MEGÉRKEZTEM A HELYSZÍNRE</span>
+            <span class="btn-sub-hint">Koppints a kiérkezés rögzítéséhez &rarr;</span>
+          </div>
+          <div class="btn-icon-circle">
+            <i class="bi bi-geo-alt-fill"></i>
+          </div>
         </button>
 
-        <!-- 3. Lépés: Jármű felcsörlőzve / Szállítás -->
-        <button id="btnActionTowing" class="btn btn-info w-100 status-btn-huge mb-3 d-none text-dark" onclick="updateOrderStatus('Towing', 'Gépjármű felvéve a trélerre, szállítás folyamatban')">
-          <i class="bi bi-shield-fill-check fs-2"></i>
-          <span>3. JÁRMŰ FELVÉVE &bull; SZÁLLÍTÁS</span>
+        <!-- 3. Lépés: Szállítás -->
+        <button id="btnActionTowing" class="driver-main-btn btn-state-towing d-none" onclick="updateOrderStatus('Towing', 'Gépjármű felvéve a trélerre, szállítás folyamatban')">
+          <div class="btn-text-group">
+            <span class="btn-step-label">3. Lépés elszállítás</span>
+            <span class="btn-main-title">AUTÓ FELVÉVE &bull; SZÁLLÍTÁS</span>
+            <span class="btn-sub-hint">Gépjármű rögzítve a tréleren &rarr;</span>
+          </div>
+          <div class="btn-icon-circle">
+            <i class="bi bi-shield-fill-check"></i>
+          </div>
         </button>
 
-        <!-- 4. Lépés: Mentés befejezve -->
-        <button id="btnActionCompleted" class="btn btn-success w-100 status-btn-huge mb-3 d-none" onclick="updateOrderStatus('Completed', 'Gépjármű sikeresen átadva, mentés kész')">
-          <i class="bi bi-check-circle-fill fs-2"></i>
-          <span>4. MENTÉS SIKERESEN BEFEJEZVE</span>
+        <!-- 4. Lépés: Befejezés -->
+        <button id="btnActionCompleted" class="driver-main-btn btn-state-completed d-none" onclick="updateOrderStatus('Completed', 'Gépjármű sikeresen átadva, mentés kész')">
+          <div class="btn-text-group">
+            <span class="btn-step-label">4. Lépés lezárás</span>
+            <span class="btn-main-title">MENTÉS BEFEJEZVE &bull; LEADVA</span>
+            <span class="btn-sub-hint">Koppints a mentés lezárásához &check;</span>
+          </div>
+          <div class="btn-icon-circle">
+            <i class="bi bi-check-lg"></i>
+          </div>
         </button>
       </div>
 
     </div>
 
   </main>
-
-  <!-- Alsó navigációs sáv -->
-  <nav class="navbar fixed-bottom bg-dark border-top border-secondary border-opacity-25 py-2 px-3">
-    <div class="container-fluid d-flex justify-content-around" style="max-width: 520px;">
-      <a href="driver.html" class="btn btn-sm btn-link text-warning text-decoration-none">
-        <i class="bi bi-phone-fill fs-5 d-block"></i> Sofőr Pult
-      </a>
-      <a href="dispatcher.html" class="btn btn-sm btn-link text-muted text-decoration-none">
-        <i class="bi bi-speedometer2 fs-5 d-block"></i> Diszpécser
-      </a>
-      <a href="tracking.html" class="btn btn-sm btn-link text-muted text-decoration-none">
-        <i class="bi bi-geo-alt fs-5 d-block"></i> Élő Térkép
-      </a>
-    </div>
-  </nav>
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
