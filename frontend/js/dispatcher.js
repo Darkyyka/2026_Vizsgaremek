@@ -26,7 +26,36 @@ if (!currentUserJson) {
 }
 const currentUser = JSON.parse(currentUserJson || '{}');
 
+// Éjszakai (Dark Mode) ergonómiai téma kezelése
+function initTheme() {
+  const savedTheme = localStorage.getItem('flashrescue_dispatcher_theme') || 'light';
+  applyTheme(savedTheme);
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light';
+  const newTheme = current === 'dark' ? 'light' : 'dark';
+  applyTheme(newTheme);
+  localStorage.setItem('flashrescue_dispatcher_theme', newTheme);
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-bs-theme', theme);
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  if (icon && label) {
+    if (theme === 'dark') {
+      icon.className = 'bi bi-sun-fill text-warning';
+      label.textContent = 'Nappali';
+    } else {
+      icon.className = 'bi bi-moon-stars-fill';
+      label.textContent = 'Éjszakai';
+    }
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
+  initTheme();
   setupUserHeader();
   await loadInitialData();
   setupEventListeners();

@@ -20,14 +20,20 @@
         <i class="bi bi-shield-check text-warning fs-4"></i>
         <span class="fw-bold">FLASHRESCUE <span class="badge bg-warning text-dark fw-bold">Diszpécser Központ</span></span>
       </a>
-      <div class="d-flex align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2 gap-md-3">
+        <button type="button" class="btn btn-outline-warning btn-sm" id="themeToggleBtn" onclick="toggleTheme()" title="Éjszakai / Nappali téma váltása (0-24 ergonómia)">
+          <i class="bi bi-moon-stars-fill" id="themeIcon"></i> <span class="d-none d-sm-inline" id="themeLabel">Éjszakai</span>
+        </button>
         <button type="button" class="btn btn-outline-warning btn-sm" onclick="playNotificationSound('alert')" title="Értesítési hang tesztelése">
           <i class="bi bi-volume-up-fill"></i>
         </button>
-        <a href="index.html" class="btn btn-outline-light btn-sm">
-          <i class="bi bi-box-arrow-up-right"></i> Ügyféloldal
+        <a href="/swagger" target="_blank" class="btn btn-outline-info btn-sm" title="Interaktív Swagger REST API dokumentáció megnyitása">
+          <i class="bi bi-code-slash"></i> <span class="d-none d-md-inline">Swagger API</span>
         </a>
-        <div class="text-white-50 small d-none d-md-block" id="loggedInUserDisplay">
+        <a href="index.html" class="btn btn-outline-light btn-sm">
+          <i class="bi bi-box-arrow-up-right"></i> <span class="d-none d-sm-inline">Ügyféloldal</span>
+        </a>
+        <div class="text-white-50 small d-none d-lg-block" id="loggedInUserDisplay">
           <i class="bi bi-person-circle"></i> Bejelentkezve: <strong>Diszpécser #01</strong>
         </div>
         <button class="btn btn-outline-danger btn-sm" onclick="handleLogout()" title="Kijelentkezés a rendszerből">

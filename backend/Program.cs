@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using RescueApi.Data;
 using RescueApi.Services;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,10 +39,15 @@ using (var scope = app.Services.CreateScope())
     db.Database.EnsureCreated();
 }
 
-if (app.Environment.IsDevelopment())
+app.MapOpenApi();
+app.MapScalarApiReference(options =>
 {
-    app.MapOpenApi();
-}
+    options.WithTitle("FlashRescue 0-24 REST API Dokumentáció");
+    options.WithTheme(ScalarTheme.Moon);
+});
+
+// Kényelmi átirányítás a /swagger címről az interaktív API felületre
+app.MapGet("/swagger", () => Results.Redirect("/scalar/v1"));
 
 app.UseCors("AllowAll");
 

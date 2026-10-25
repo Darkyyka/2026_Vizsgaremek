@@ -449,3 +449,74 @@ footer hr {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   Éjszakai (Dark Mode) ergonómiai stílusok a diszpécserközponthoz
+   ========================================================================== */
+[data-bs-theme="dark"] body {
+  background-color: #0b1320 !important;
+  color: #e2e8f0 !important;
+}
+
+[data-bs-theme="dark"] .bg-light {
+  background-color: #0b1320 !important;
+}
+
+[data-bs-theme="dark"] .bg-white {
+  background-color: #131f33 !important;
+  color: #e2e8f0 !important;
+}
+
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .custom-card {
+  background-color: #131f33 !important;
+  border-color: #243552 !important;
+  color: #e2e8f0 !important;
+}
+
+[data-bs-theme="dark"] .table {
+  --bs-table-bg: #131f33 !important;
+  --bs-table-striped-bg: #1a2a44 !important;
+  border-color: #243552 !important;
+  color: #f1f5f9 !important;
+}
+
+[data-bs-theme="dark"] .table td,
+[data-bs-theme="dark"] .table th {
+  border-color: #243552 !important;
+}
+
+[data-bs-theme="dark"] .modal-content {
+  background-color: #131f33 !important;
+  color: #f1f5f9 !important;
+  border-color: #384f73 !important;
+}
+
+[data-bs-theme="dark"] .list-group-item {
+  background-color: #131f33 !important;
+  color: #e2e8f0 !important;
+  border-color: #243552 !important;
+}
+
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+  background-color: #1a2a44 !important;
+  border-color: #384f73 !important;
+  color: #f8fafc !important;
+}
+
+[data-bs-theme="dark"] .form-control:focus,
+[data-bs-theme="dark"] .form-select:focus {
+  background-color: #1e314f !important;
+  border-color: #f59e0b !important;
+  color: #fff !important;
+}
+
+[data-bs-theme="dark"] .text-muted {
+  color: #94a3b8 !important;
+}
+
+[data-bs-theme="dark"] .border-top,
+[data-bs-theme="dark"] .border-bottom {
+  border-color: #243552 !important;
+}
