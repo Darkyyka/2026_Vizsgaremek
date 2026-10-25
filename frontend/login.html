@@ -89,10 +89,6 @@
           <span><strong>admin</strong> / <code>admin123</code></span>
           <button type="button" class="btn btn-link btn-sm p-0" onclick="fillCredentials('admin', 'admin123')">Kitöltés</button>
         </div>
-        <div class="d-flex justify-content-between mt-1 pt-1 border-top">
-          <span><i class="bi bi-truck text-warning"></i> <strong>sofor1</strong> / <code>rescue2026</code></span>
-          <button type="button" class="btn btn-link btn-sm p-0 text-warning" onclick="fillCredentials('sofor1', 'rescue2026')">Sofőr App</button>
-        </div>
       </div>
     </div>
   </div>
@@ -125,17 +121,10 @@
             username: authData.username,
             fullName: authData.fullName,
             role: authData.role,
-            driverId: authData.driverId || (authData.username === 'sofor1' ? 1 : (authData.username === 'sofor2' ? 2 : 1)),
             loginTime: new Date().toISOString()
           };
           localStorage.setItem('rescue_auth_user', JSON.stringify(sessionUser));
-
-          // Szerepkör alapú átirányítás: sofőr esetén a mobil felületre, diszpécser/admin esetén a pultra
-          if (authData.role === 'Driver' || user.toLowerCase().startsWith('sofor')) {
-            window.location.href = 'driver.html';
-          } else {
-            window.location.href = 'dispatcher.html';
-          }
+          window.location.href = 'dispatcher.html';
           return;
         } else {
           errorAlert.classList.remove('d-none');
@@ -148,17 +137,9 @@
       }
     });
 
-    // Ha már be van lépve, szerepkör szerint dobjuk át
-    const existing = localStorage.getItem('rescue_auth_user');
-    if (existing) {
-      try {
-        const u = JSON.parse(existing);
-        if (u.role === 'Driver') {
-          window.location.href = 'driver.html';
-        } else {
-          window.location.href = 'dispatcher.html';
-        }
-      } catch (e) {}
+    // Ha már be van lépve, a diszpécser pultra dobjuk
+    if (localStorage.getItem('rescue_auth_user')) {
+      window.location.href = 'dispatcher.html';
     }
   </script>
 </body>
