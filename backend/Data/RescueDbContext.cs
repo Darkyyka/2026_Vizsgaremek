@@ -50,7 +50,7 @@ public class RescueDbContext : DbContext
                 Username = "diszpecser",
                 PasswordHash = "bf84fbc9da45e2c7a4ec2a66e4a83df6033320f83699b82bf9bfd7f766e63d3e",
                 FullName = "Horváth Ádám (Diszpécser)",
-                Email = "ugyelet@flashrescue.hu",
+                Email = "ugyelet.flashrescue@gmail.com",
                 Phone = "+36 70 675 1503",
                 IsActive = true,
                 CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)

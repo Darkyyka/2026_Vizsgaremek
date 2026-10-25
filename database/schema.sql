@@ -53,7 +53,7 @@ CREATE TABLE `users` (
 -- Jelszó hashek (demo jelszavak: admin123 és rescue2026 SHA-256)
 INSERT INTO `users` (`id`, `role_id`, `username`, `password_hash`, `full_name`, `email`, `phone`, `is_active`) VALUES
 (1, 1, 'admin', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa82280f1a29e6f97', 'Bognár Dávid (Admin)', 'admin@flashrescue.hu', '+36 70 675 1503', 1),
-(2, 2, 'diszpecser', 'bf84fbc9da45e2c7a4ec2a66e4a83df6033320f83699b82bf9bfd7f766e63d3e', 'Horváth Ádám (Diszpécser)', 'ugyelet@flashrescue.hu', '+36 70 675 1503', 1);
+(2, 2, 'diszpecser', 'bf84fbc9da45e2c7a4ec2a66e4a83df6033320f83699b82bf9bfd7f766e63d3e', 'Horváth Ádám (Diszpécser)', 'ugyelet.flashrescue@gmail.com', '+36 70 675 1503', 1);
 
 -- -----------------------------------------------------------------------------
 -- 3. Tábla: drivers (Autómentő sofőrök és elérhetőségi állapotuk)

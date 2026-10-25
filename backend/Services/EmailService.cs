@@ -32,7 +32,7 @@ public class EmailService : IEmailService
         {
             var host = _config["Smtp:Host"] ?? "smtp.gmail.com";
             var port = int.TryParse(_config["Smtp:Port"], out var p) ? p : 587;
-            var senderEmail = _config["Smtp:SenderEmail"] ?? "davmc.hu@gmail.com";
+            var senderEmail = _config["Smtp:SenderEmail"] ?? "ugyelet.flashrescue@gmail.com";
             var senderName = _config["Smtp:SenderName"] ?? "FlashRescue 0-24 Mentésközpont";
             var password = (_config["Smtp:Password"] ?? string.Empty).Replace(" ", "");
             var trackingBase = _config["App:BaseTrackingUrl"] ?? "http://localhost:5000/tracking.html";
