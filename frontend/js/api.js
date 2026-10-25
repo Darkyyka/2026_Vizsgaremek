@@ -580,5 +580,94 @@ const RescueApi = {
       localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(requests));
     }
     return req;
+  },
+
+  // Felhasználói bejelentkezés (Admin, Diszpécser, Sofőr)
+  async login(username, password) {
+    try {
+      const isLive = await this.checkBackendAvailability();
+      if (isLive) {
+        const res = await fetch(`${API_BASE_URL}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        if (res.ok) {
+          return await res.json();
+        }
+      }
+    } catch (err) {
+      console.warn('Backend login hiba, fallback helyi azonosításra:', err);
+    }
+
+    // Offline / Demo fallback
+    const u = username.trim().toLowerCase();
+    const p = password.trim();
+
+    if (u === 'admin' && p === 'admin123') {
+      return { id: 1, username: 'admin', fullName: 'Bognár Dávid (Rendszergazda)', role: 'Admin', driverId: null };
+    }
+    if (u === 'diszpecser' && p === 'rescue2026') {
+      return { id: 2, username: 'diszpecser', fullName: 'Horváth Ádám (Diszpécser)', role: 'Dispatcher', driverId: null };
+    }
+    if (u === 'sofor1' && p === 'rescue2026') {
+      return { id: 101, username: 'sofor1', fullName: 'Kovács Péter (Autómentő)', role: 'Driver', driverId: 1 };
+    }
+    if (u === 'sofor2' && p === 'rescue2026') {
+      return { id: 102, username: 'sofor2', fullName: 'Németh Zoltán (Autómentő)', role: 'Driver', driverId: 2 };
+    }
+    if (u.startsWith('sofor') && p === 'rescue2026') {
+      return { id: 103, username: u, fullName: 'Autómentő Sofőr', role: 'Driver', driverId: 1 };
+    }
+    return null;
+  },
+
+  // Sofőr élő GPS pozíciójának beküldése
+  async updateDriverLocation(driverId, lat, lng) {
+    try {
+      const isLive = await this.checkBackendAvailability();
+      if (isLive) {
+        await fetch(`${API_BASE_URL}/drivers/${driverId}/location`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lat, lng })
+        });
+      }
+    } catch (err) {
+      console.warn('Backend updateDriverLocation hiba:', err);
+    }
+
+    // Helyi szinkronizáció
+    const drivers = JSON.parse(localStorage.getItem(STORAGE_KEYS.DRIVERS) || '[]');
+    const driver = drivers.find(d => d.id === parseInt(driverId));
+    if (driver) {
+      driver.currentLat = lat;
+      driver.currentLng = lng;
+      localStorage.setItem(STORAGE_KEYS.DRIVERS, JSON.stringify(drivers));
+    }
+  },
+
+  // Sofőr aktív folyamatban lévő mentésének lekérése
+  async getActiveRequestForDriver(driverId) {
+    const numId = parseInt(driverId);
+    try {
+      const isLive = await this.checkBackendAvailability();
+      if (isLive) {
+        const res = await fetch(`${API_BASE_URL}/requests/driver/${numId}/active`);
+        if (res.ok) {
+          const req = await res.json();
+          return req ? normalizeRequest(req) : null;
+        }
+      }
+    } catch (err) {
+      console.warn('Backend getActiveRequestForDriver hiba, fallback.');
+    }
+
+    const requests = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
+    const active = requests.find(r => 
+      (r.driverId === numId || r.assignedDriverId === numId) &&
+      ['Assigned', 'OnWay', 'OnSite', 'Towing'].includes(r.status)
+    );
+    return active ? normalizeRequest(active) : null;
   }
 };

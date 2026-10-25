@@ -48,6 +48,20 @@ public class RequestsController : ControllerBase
         return request;
     }
 
+    [HttpGet("driver/{driverId}/active")]
+    public async Task<ActionResult<RescueRequest?>> GetActiveForDriver(int driverId)
+    {
+        var active = await _context.RescueRequests
+            .Include(r => r.AssignedDriver)
+            .Include(r => r.AssignedTruck)
+            .Where(r => r.AssignedDriverId == driverId &&
+                        (r.Status == "Assigned" || r.Status == "OnWay" || r.Status == "OnSite" || r.Status == "Towing"))
+            .OrderByDescending(r => r.CreatedAt)
+            .FirstOrDefaultAsync();
+
+        return Ok(active);
+    }
+
     [HttpPost]
     public async Task<ActionResult<RescueRequest>> Create([FromBody] RescueRequest request)
     {

@@ -89,6 +89,10 @@
           <span><strong>admin</strong> / <code>admin123</code></span>
           <button type="button" class="btn btn-link btn-sm p-0" onclick="fillCredentials('admin', 'admin123')">Kitöltés</button>
         </div>
+        <div class="d-flex justify-content-between mt-1 pt-1 border-top">
+          <span><i class="bi bi-truck text-warning"></i> <strong>sofor1</strong> / <code>rescue2026</code></span>
+          <button type="button" class="btn btn-link btn-sm p-0 text-warning" onclick="fillCredentials('sofor1', 'rescue2026')">Sofőr App</button>
+        </div>
       </div>
     </div>
   </div>
@@ -103,30 +107,58 @@
     }
 
     // Bejelentkezés kezelése
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const user = document.getElementById('usernameInput').value.trim();
       const pass = document.getElementById('passwordInput').value.trim();
       const errorAlert = document.getElementById('loginErrorAlert');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
 
-      // Validáció (Diszpécser vagy Admin fiókok)
-      if ((user === 'diszpecser' && pass === 'rescue2026') || (user === 'admin' && pass === 'admin123')) {
-        const sessionUser = {
-          username: user,
-          fullName: user === 'admin' ? 'Bognár Dávid (Rendszergazda)' : 'Horváth Ádám (Diszpécser)',
-          role: user === 'admin' ? 'Admin' : 'Dispatcher',
-          loginTime: new Date().toISOString()
-        };
-        localStorage.setItem('rescue_auth_user', JSON.stringify(sessionUser));
-        window.location.href = 'dispatcher.html';
-      } else {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Hitelesítés...';
+
+      try {
+        const authData = await RescueApi.login(user, pass);
+        if (authData) {
+          const sessionUser = {
+            id: authData.id,
+            username: authData.username,
+            fullName: authData.fullName,
+            role: authData.role,
+            driverId: authData.driverId || (authData.username === 'sofor1' ? 1 : (authData.username === 'sofor2' ? 2 : 1)),
+            loginTime: new Date().toISOString()
+          };
+          localStorage.setItem('rescue_auth_user', JSON.stringify(sessionUser));
+
+          // Szerepkör alapú átirányítás: sofőr esetén a mobil felületre, diszpécser/admin esetén a pultra
+          if (authData.role === 'Driver' || user.toLowerCase().startsWith('sofor')) {
+            window.location.href = 'driver.html';
+          } else {
+            window.location.href = 'dispatcher.html';
+          }
+          return;
+        } else {
+          errorAlert.classList.remove('d-none');
+        }
+      } catch (err) {
         errorAlert.classList.remove('d-none');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="bi bi-box-arrow-in-right me-1"></i> Belépés a rendszerbe';
       }
     });
 
-    // Ha már be van lépve, egyből a vezérlőpultra dobjuk
-    if (localStorage.getItem('rescue_auth_user')) {
-      window.location.href = 'dispatcher.html';
+    // Ha már be van lépve, szerepkör szerint dobjuk át
+    const existing = localStorage.getItem('rescue_auth_user');
+    if (existing) {
+      try {
+        const u = JSON.parse(existing);
+        if (u.role === 'Driver') {
+          window.location.href = 'driver.html';
+        } else {
+          window.location.href = 'dispatcher.html';
+        }
+      } catch (e) {}
     }
   </script>
 </body>

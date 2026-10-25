@@ -41,6 +41,18 @@ public class DriversController : ControllerBase
         return Ok(driver);
     }
 
+    [HttpPut("{id}/location")]
+    public async Task<IActionResult> UpdateLocation(int id, [FromBody] DriverLocationDto dto)
+    {
+        var driver = await _context.Drivers.FindAsync(id);
+        if (driver == null) return NotFound();
+
+        driver.CurrentLat = dto.Lat;
+        driver.CurrentLng = dto.Lng;
+        await _context.SaveChangesAsync();
+        return Ok(new { success = true, driver.Id, driver.CurrentLat, driver.CurrentLng });
+    }
+
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -56,4 +68,10 @@ public class DriversController : ControllerBase
 public class DriverStatusDto
 {
     public string Status { get; set; } = "Szabad";
+}
+
+public class DriverLocationDto
+{
+    public decimal Lat { get; set; }
+    public decimal Lng { get; set; }
 }
