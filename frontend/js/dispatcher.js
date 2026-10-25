@@ -504,7 +504,7 @@ function renderTable() {
             <button class="btn btn-outline-primary" onclick="openAssignModal('${req.id}')" title="Kezelés / Hozzárendelés">
               <i class="bi bi-pencil-square"></i> Kezelés
             </button>
-            <button class="btn btn-outline-dark" onclick="openWorkOrderModal('${req.id}')" title="Munkalap / Számla nyomtatása">
+            <button class="btn btn-outline-info" onclick="openWorkOrderModal('${req.id}')" title="Munkalap / Számla nyomtatása">
               <i class="bi bi-printer"></i>
             </button>
             <a href="tracking.html?code=${req.id}" target="_blank" class="btn btn-outline-secondary" title="Ügyféli nézet">

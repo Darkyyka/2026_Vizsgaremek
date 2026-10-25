@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2b48" />
+      <stop offset="100%" stop-color="#071320" />
+    </linearGradient>
+  </defs>
+  <!-- Pajzs háttér arany kerettel -->
+  <path d="M32 3 L57 12 C57 32 46 49 32 59 C18 49 7 32 7 12 Z" fill="url(#shieldGrad)" stroke="#f59e0b" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- FlashRescue arany villám szimbólum -->
+  <polygon points="35,12 18,34 32,34 27,52 48,26 34,26" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>
